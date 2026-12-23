@@ -1,0 +1,56 @@
+.le-inf-head,
+.le-inf-exp {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.le-inf-head {
+  margin-bottom: 8px;
+}
+.le-inf-exp {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+#ug-info-panel .inf-card .le-inf-head h4,
+#ug-info-panel .inf-card .le-inf-exp h4 {
+  flex: 1;
+  margin: 0;
+}
+.le-inf-arrow {
+  font: 700 14px/1 monospace;
+  color: #ffa45b;
+}
+.le-inf-rewards {
+  min-height: 0;
+  overflow: hidden;
+}
+.le-inf-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 10px;
+}
+#ug-info-panel .inf-reward-row {
+  text-decoration: none;
+  color: #f7f0e4;
+}
+#ug-info-panel a.inf-reward-row:hover .inf-reward-name,
+#ug-info-panel .le-inf-units a:hover {
+  text-decoration: underline;
+}
+#ug-info-panel .le-inf-units a {
+  color: #ffa45b;
+  text-decoration: none;
+}
+#ug-info-panel button.inf-hit {
+  width: 100%;
+  text-align: left;
+}
+html.ov #ug-info-panel .inf-search {
+  padding-top: 22px;
+}

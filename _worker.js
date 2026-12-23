@@ -2835,7 +2835,7 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape')ugInfoClose(
 const INFO_LAZY = (() => {
   const a = INFO_HTML.indexOf('<script>'), b = INFO_HTML.lastIndexOf('</script>');
   if (a === -1 || b < a) return INFO_HTML;
-  const boot = '<script>(function(){var done=false;window.ugInfoToggle=function(){if(!done){done=true;var src=document.getElementById("ug-info-js");var s=document.createElement("script");s.text=src.textContent;document.body.appendChild(s);src.parentNode.removeChild(src);}if(window.ugInfoToggle&&!window.ugInfoToggle._boot)window.ugInfoToggle();};window.ugInfoToggle._boot=1;})();<\/script>';
+  const boot = '<script>(function(){var done=false;window.ugInfoToggle=function(){if(!done){done=true;var src=document.getElementById("ug-info-js");var s=document.createElement("script");s.text=src.textContent;document.body.appendChild(s);src.parentNode.removeChild(src);if(window.ovInfoRows)window.ovInfoRows();}if(window.ugInfoToggle&&!window.ugInfoToggle._boot)window.ugInfoToggle();};window.ugInfoToggle._boot=1;})();<\/script>';
   return INFO_HTML.slice(0, a) + '<script type="text/plain" id="ug-info-js">' + INFO_HTML.slice(a + 8, b) + '</script>' + boot + INFO_HTML.slice(b + 9);
 })();
 
@@ -2856,7 +2856,8 @@ const LEGACY_INFO_HTML = (() => {
       <div class="inf-drop-body"><div class="inf-drop-inner" id="inf-${id}-inner"><div class="rot-wait">Loading...</div></div></div>
     </div>`;
   const search = INFO_HTML.slice(INFO_HTML.indexOf('  <div class="inf-search">'), INFO_HTML.indexOf('  <div id="inf-results">')).replace(' onfocus="infSearchFocus()"', '');
-  return `<button id="ug-info-btn" onclick="ugInfoToggle()" aria-label="Info panel">INFO</button>
+  return `<link rel="stylesheet" href="/fntd-legacy/legacy-info.css?v=20261223g">
+<button id="ug-info-btn" onclick="ugInfoToggle()" aria-label="Info panel">INFO</button>
 <div id="ug-info-overlay" onclick="ugInfoClose()"></div>
 <div id="ug-info-panel" role="dialog" aria-label="Info" data-mode="info">
   <div class="inf-topstick">
@@ -5162,7 +5163,7 @@ const PAGE_NOTES_SCRIPT = `<script>
 const PV_POP_FILES = { '404': '404', wip: 'maintenance', outage: 'outage', tip: 'tip', update: 'update' };
 const PAGE_MOVED = { '/dandys-world/roster': '/dandys-world/toons-and-twisteds', '/dandys-world/pawns-and-infecteds': '/dandys-world/toons-and-twisteds', '/fwm/grind': '/fwm/grind-methods', '/fwm/tier-list': '/fwm/tierlist', '/bbnpatchnotes': '/patch-notes/bbn-patch-notes', '/patchnotesfntd2': '/patch-notes', '/modes/clan-wars': '/fntd2/clan-wars', '/modes/meta-teams-1': '/fntd2/meta-teams', '/fntd2/meta-teams-1': '/fntd2/meta-teams', '/fntd2': '/fntd2/fntd2-directory', '/bbn': '/bbn/bite-by-night-directory', '/modes': '/fntd2/fntd2-index', '/faq-fntd2': '/fntd2/fntd2-index', '/faq-fntd1': '/fntd1/faq-fntd1', '/value-list': '/fntd2/trade-calculator', '/fntd2/tradingui': '/fntd2/trade-calculator', '/unit-image-renders': '/fntd2/unit-engine', '/dps-list': '/fntd2/unit-engine', '/tierlists-1': '/fntd2/tierlists-1', '/info-charts': '/fntd2/fntd2-index', '/fntd2/info-charts': '/fntd2/fntd2-index', '/bbn-patch-notes': '/patch-notes/bbn-patch-notes', '/info-guides/night-shift': '/fntd1/night-shift', '/bbn/terminal-survivor': '/bbn/survivor-terminal', '/fntd2/boss-raids': '/fntd2/boss-raids-index', '/old-man-consequences': '/fntd2/boss-raids-index' };
 const OV_MOVED = { '/overhaul/meta-teams': '/overhaul/fntd2/meta-teams', '/overhaul/unit-engine': '/overhaul/fntd2/unit-engine' };
-const OV_HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/overhaul/ov-base.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov.css?v=20261108a"><link rel="stylesheet" href="/overhaul/ov-kit.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov-a11y.css?v=20261021d"><script src="/overhaul/ov-a11y.js?v=20261021d"><\/script><script src="/overhaul/ov.js?v=20261223e"><\/script>';
+const OV_HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/overhaul/ov-base.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov.css?v=20261108a"><link rel="stylesheet" href="/overhaul/ov-kit.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov-a11y.css?v=20261021d"><script src="/overhaul/ov-a11y.js?v=20261021d"><\/script><script src="/overhaul/ov.js?v=20261223g"><\/script>';
 function ovPage(path) { return !/\.[a-z0-9]+$/i.test(path) || /\.html$/i.test(path); }
 const PV_UPDATE = {
   version: '2026-10-20',
