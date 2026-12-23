@@ -1285,6 +1285,81 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           .replace(/\s+/g, " ");
       }
 
+      function getValueFeed(url) {
+        return Promise.race([
+          fetch(url, { cache: "no-store" }).then(function (r) { return r.json(); }),
+          new Promise(function (resolve, reject) { setTimeout(function () { reject(new Error("Timed out")); }, 6000); })
+        ]);
+      }
+
+      var valuesPromise = null;
+
+      window.leValues = function () {
+        if (valuesPromise) return valuesPromise;
+
+        function real(x) { return x == null || x === "" || x === "N/A" ? null : x; }
+        function pick(v) { return { value: real(v.value), demand: real(v.demand), state: real(v.state) }; }
+
+        valuesPromise = Promise.all([
+          getFeed("values").catch(function () { return {}; }),
+          getValueFeed("https://fntd2.com/fntd-legacy/all_units.json").catch(function () { return null; }),
+          getValueFeed("https://fntd2-value-logs-existences.pages.dev/fntd-legacy-logs.json").catch(function () { return []; })
+        ]).then(function (feeds) {
+          var all = {};
+          var live = feeds[1];
+
+          function entry(name) {
+            var k = ueVDNorm(name);
+            return all[k] || (all[k] = { name: name, rarity: "", image: "", variants: [] });
+          }
+
+          Object.keys(feeds[0]).forEach(function (name) {
+            var s = feeds[0][name];
+            var e = entry(name);
+            e.rarity = s.rarity;
+            e.image = s.image || "";
+            e.variants = [s.normal, s.shiny].filter(Boolean).map(pick);
+          });
+
+          Object.keys(live || {}).forEach(function (k) {
+            var u = live[k];
+            if (!u || !u.baseText || !Array.isArray(u.variants)) return;
+            var e = entry(u.baseText);
+            e.rarity = String(u.rarity || e.rarity).toLowerCase();
+            e.variants = u.variants.map(pick);
+          });
+
+          var logs = [];
+          (Array.isArray(feeds[2]) ? feeds[2] : []).forEach(function (day) {
+            Object.keys(day || {}).forEach(function (k) {
+              if (day[k] && day[k].baseText && day[k].updatedData) logs.push({ shiny: /^shiny[A-Z0-9]/.test(k), log: day[k] });
+            });
+          });
+          logs.sort(function (a, b) { return String(a.log.timestamp).localeCompare(String(b.log.timestamp)); });
+
+          var latest = {};
+          logs.forEach(function (l) {
+            var k = l.log.baseText + (l.shiny ? "|1" : "|0");
+            latest[k] = Object.assign(latest[k] || {}, l.log.updatedData);
+          });
+          Object.keys(latest).forEach(function (k) {
+            var cut = k.lastIndexOf("|");
+            var e = entry(k.slice(0, cut));
+            var i = Number(k.slice(cut + 1));
+            var v = e.variants[i] || { value: null, demand: null, state: null };
+            ["value", "demand", "state"].forEach(function (f) {
+              if (!(f in latest[k])) return;
+              if (!live || !v[f]) v[f] = real(latest[k][f]);
+            });
+            e.variants[i] = v;
+          });
+
+          return all;
+        });
+
+        return valuesPromise;
+      };
+
       function ueVDLoad(cb) {
         if (window.__ueVD.loaded && window.__ueVD.byBaseText) {
           if (typeof cb === "function") cb();
@@ -1302,28 +1377,11 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           cbs.forEach(function (f) { try { f(); } catch (e) {} });
         }
 
-        function mapValues(json) {
-          var map = {};
-          Object.keys(json).forEach(function (k) {
-            var e = json[k];
-            if (!e || !e.baseText) throw new Error("Unexpected value data");
-            map[ueVDNorm(e.baseText)] = (e.variants || []).map(function (v) {
-              function real(x) { return x == null || x === "" || x === "N/A" ? null : x; }
-              return { value: real(v.value), demand: real(v.demand), state: real(v.state) };
-            });
-          });
-          return map;
-        }
-
-        fetch("https://fntd2.com/fntd-legacy/all_units.json", { cache: "no-store" })
-          .then(function (r) { return r.json(); })
-          .then(mapValues)
-          .catch(function () {
-            return getFeed("values").then(function (json) {
-              var map = {};
-              Object.keys(json).forEach(function (n) { map[ueVDNorm(n)] = [json[n].normal, json[n].shiny]; });
-              return map;
-            });
+        window.leValues()
+          .then(function (all) {
+            var map = {};
+            Object.keys(all).forEach(function (k) { map[k] = all[k].variants; });
+            return map;
           })
           .then(function (map) {
             window.__ueVD.byBaseText = map;

@@ -2843,6 +2843,34 @@ const WIP_PAGES = {
   '/fntd2/event-story-endless': false,
   '/fntd2/unit-engine':         false
 };
+const LEGACY_INFO_HTML = (() => {
+  const start = INFO_HTML.indexOf('  <div class="ug-mn-header">'), end = INFO_HTML.indexOf('  <div class="inf-modes">');
+  const drop = (id, label) => `<div class="inf-drop">
+      <button class="inf-drop-btn" aria-expanded="false" onclick="infToggle(this)">${label} <span class="inf-drop-arrow">/</span></button>
+      <div class="inf-drop-body"><div class="inf-drop-inner" id="inf-${id}-inner"><div class="rot-wait">Loading...</div></div></div>
+    </div>`;
+  const search = INFO_HTML.slice(INFO_HTML.indexOf('  <div class="inf-search">'), INFO_HTML.indexOf('  <div id="inf-results">')).replace(' onfocus="infSearchFocus()"', '');
+  return `<button id="ug-info-btn" onclick="ugInfoToggle()" aria-label="Info panel">INFO</button>
+<div id="ug-info-overlay" onclick="ugInfoClose()"></div>
+<div id="ug-info-panel" role="dialog" aria-label="Info" data-mode="info">
+  <div class="inf-topstick">
+${INFO_HTML.slice(start, end)}  <div class="inf-modes">
+    <button class="inf-mode on" data-mode="info" aria-pressed="true" onclick="infMode('info')">Information</button>
+    <button class="inf-mode" data-mode="rot" aria-pressed="false" onclick="infMode('rot')">Values</button>
+  </div>
+${search}  <div id="inf-results"></div>
+  <div id="ug-info-body" style="flex:1">
+    <div class="inf-ad ad-slot" data-ad-ph="${PANEL_AD_SLOT}"></div>
+    ${[['attack-types', 'Attack Types'], ['enchants', 'Enchants'], ['presents', 'Presents'], ['shiny', 'Shiny'], ['status-effects', 'Status Effects']].map(s => drop(s[0], s[1])).join('\n    ')}
+  </div>
+  <div id="inf-rot"><div class="inf-drop-inner" id="inf-values-inner"><div class="rot-wait">Loading...</div></div></div>
+</div>
+<script src="/fntd-legacy/legacy-info.js?v=20261223b"></script>`;
+})();
+function legacyInfoActive(pathname) {
+  const p = pathname.replace(/\.html$/, '');
+  return p.indexOf('/fntd-legacy/') === 0;
+}
 function infoPanelActive(pathname) {
   const p = pathname.replace(/\.html$/, '').replace(/\/+$/, '') || '/';
   return p === '/fntd2' || p.indexOf('/fntd2/') === 0;
@@ -9140,7 +9168,7 @@ export default {
     let h1Done = false;
     let hasDiscord = false;
     const noInfoPanel = realPath === '/privacy-policy' || realPath === '/privacy-policy.html';
-    const hasInfo = !noInfoPanel && !pvMissing && infoPanelActive(realPath);
+    const hasInfo = !noInfoPanel && !pvMissing && (infoPanelActive(realPath) || legacyInfoActive(realPath));
     const isOvHome = realPath === '/';
     const nav = { mobile: MOBILE_NAV_BODY, desktop: DESKTOP_NAV_INNER, footer: FOOTER_HTML };
     const fkChar = okPage && /^\/forsaken\/roster\/[^/]+\/?$/.test(realPath);
@@ -9250,7 +9278,7 @@ export default {
             el.append(RAIL_HTML, { html: true });
             el.append(CONTENT_AD_HTML, { html: true });
           }
-          if (hasInfo) el.append(INFO_LAZY, { html: true });
+          if (hasInfo) el.append(legacyInfoActive(realPath) ? LEGACY_INFO_HTML : INFO_LAZY, { html: true });
           if (!noInfoPanel) {
             el.append('<script>window.PV_UPD=' + JSON.stringify(pageUpds || {}) + '<\/script>' + ACTIVE_SCRIPT, { html: true });
           }
