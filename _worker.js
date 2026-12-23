@@ -2860,7 +2860,7 @@ ${INFO_HTML.slice(start, end)}${search}  <div id="inf-results"></div>
     ${[['attack-types', 'Attack Types'], ['enchants', 'Enchants'], ['presents', 'Presents']].map(s => drop(s[0], s[1])).join('\n    ')}
   </div>
 </div>
-<script src="/fntd-legacy/legacy-info.js?v=20261223c"></script>`;
+<script src="/fntd-legacy/legacy-info.js?v=20261223d"></script>`;
 })();
 function legacyInfoActive(pathname) {
   const p = pathname.replace(/\.html$/, '');
@@ -3758,7 +3758,7 @@ function seoGamesFor(p) {
   const s = p.split('/')[1];
   return SEO_GAMES[s] ? [s] : [];
 }
-const SEO_VALUES_URL = 'https://fntd2.com/all_units.json';
+const SEO_VALUES_URL = 'https://fntd2.com/fntd2/all_units.json';
 const SEO_RARITY = ['apex', 'secret', 'nightmare', 'mythic', 'exclusive', 'hero', 'epic', 'rare', 'uncommon'];
 const SEO_LIST_NAMES = { all: 'Overall', starter: 'Starters', support: 'Support', stun: 'Stun', slow: 'Slow', summon: 'Summon', knockback: 'Knockback' };
 const SEO_CSS = '<style>.ug-seo{width:100%;min-width:0;max-width:860px;margin:28px auto 8px;padding:0 16px;box-sizing:border-box;color:#ddd6ea;font:400 15px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}' +

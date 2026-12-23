@@ -798,3 +798,25 @@
 html.ov #ug-info-panel .inf-search {
   padding-top: 22px;
 }
+#unitEngine .buff-shiny-btn {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  border: 1px solid rgba(255, 164, 91, 0.4);
+  border-radius: 8px;
+  background: rgba(8, 6, 18, 0.9);
+  color: #fff;
+  font: inherit;
+  font-size: 10px;
+  line-height: 1.4;
+  text-align: center;
+  cursor: pointer;
+}
+#unitEngine .buff-shiny-btn:hover {
+  border-color: #ffa45b;
+}
+#unitEngine .buff-shiny-btn.on {
+  border-color: transparent;
+  background: linear-gradient(#1c1826, #1c1826) padding-box, linear-gradient(90deg, red, orange, yellow, lime, cyan, blue, magenta, red) border-box;
+}

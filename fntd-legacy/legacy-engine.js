@@ -209,7 +209,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
         var allowDisplayAnimation = true;
         var passiveIsOpen = false;
 
-        var buffState = { boosts: [], levels: {}, enchant: "none" };
+        var buffState = { boosts: [], levels: {}, shiny: {}, enchant: "none" };
 
         function pct(n) { return (Math.round(n * 1000) / 10).toLocaleString("en-US"); }
 
@@ -911,7 +911,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           resetBtn.title = "Reset all boosts";
           resetBtn.setAttribute("aria-label", "Reset all boosts");
           resetBtn.addEventListener("click", function () {
-            buffState = { boosts: [], levels: {}, enchant: "none" };
+            buffState = { boosts: [], levels: {}, shiny: {}, enchant: "none" };
             redraw();
           });
           header.appendChild(resetBtn);
@@ -948,6 +948,27 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
                 buffState.levels[selected] = Number(v);
                 redraw();
               }, { searchable: false, noMarginTop: true }));
+
+              var shinyOn = !!buffState.shiny[selected];
+              var shinyLabel = document.createElement("div");
+              shinyLabel.className = "buff-panel-label";
+              shinyLabel.style.fontSize = "12px";
+              shinyLabel.style.marginTop = "6px";
+              shinyLabel.textContent = src.name + " Shiny";
+              wrap.appendChild(shinyLabel);
+              var shinyBtn = document.createElement("button");
+              shinyBtn.type = "button";
+              shinyBtn.className = "buff-shiny-btn" + (shinyOn ? " on" : "");
+              shinyBtn.textContent = shinyOn ? "Shiny" : "Normal";
+              shinyBtn.setAttribute("aria-pressed", String(shinyOn));
+              shinyBtn.setAttribute("aria-label", src.name + " Shiny");
+              shinyBtn.addEventListener("click", function () {
+                buffState.shiny[selected] = !shinyOn;
+                if (shinyOn) playShinyOffSound(); else playShinyOnSound();
+                allowDisplayAnimation = false;
+                displayUnit(unit);
+              });
+              wrap.appendChild(shinyBtn);
             }
             permPanel.appendChild(wrap);
           }
@@ -967,7 +988,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           ));
 
           var picked = currentEnchant();
-          if (picked && picked.bossDamage) {
+          if (picked && picked.bossDamage && !isSupport(unit)) {
             var note = document.createElement("div");
             note.className = "buff-panel-label";
             note.style.marginTop = "8px";
@@ -981,7 +1002,9 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           var summary = document.createElement("div");
           summary.className = "buff-summary";
           summary.style.color = "#ff8c00";
-          summary.textContent = "Total DPS Boost: " + computeTotalDpsBoost(unit).toFixed(1) + "%";
+          summary.textContent = isSupport(unit)
+            ? "Total Range Boost: " + ((getBuffEffects().rangeMult - 1) * 100).toFixed(1) + "%"
+            : "Total DPS Boost: " + computeTotalDpsBoost(unit).toFixed(1) + "%";
           body.appendChild(summary);
 
           activateTab(currentBuffTabKey);
@@ -1848,7 +1871,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
         scrollWrap.appendChild(dpsContainer);
       }
 
-      if (!isSupport(unit)) scrollWrap.appendChild(makeBuffTabsCard(unit));
+      scrollWrap.appendChild(makeBuffTabsCard(unit));
       wrapper.appendChild(scrollWrap);
 
           requestAnimationFrame(function() {
