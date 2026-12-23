@@ -33,7 +33,6 @@ const MOBILE_NAV_BODY = `
 <div class="ug-mn-section">
   <button class="ug-mn-section-btn" onclick="ugMnToggle(this)">FNTDL <span class="ug-mn-section-arrow">/</span></button>
   <div class="ug-mn-section-items">
-    <a href="/fntd-legacy/fntdl-directory" class="ug-mn-child" data-nav-href="/fntd-legacy/fntdl-directory">Directory</a>
     <a href="/fntd-legacy/legacy-engine" class="ug-mn-child" data-nav-href="/fntd-legacy/legacy-engine">Legacy Engine</a>
     <a href="/fntd-legacy/trade-calculator" class="ug-mn-child" data-nav-href="/fntd-legacy/trade-calculator">Trade Calculator</a>
     <a href="/fntd-legacy/tierlist" class="ug-mn-child" data-nav-href="/fntd-legacy/tierlist">TierList</a>
@@ -116,7 +115,6 @@ const DESKTOP_NAV_INNER = `
 <div class="ug-tn-item">
   <button class="ug-tn-btn" onclick="ugTnToggle(this)">FNTDL <span class="ug-tn-arrow">/</span></button>
   <div class="ug-tn-drop">
-    <a href="/fntd-legacy/fntdl-directory" data-nav-href="/fntd-legacy/fntdl-directory">Directory</a>
     <a href="/fntd-legacy/legacy-engine" data-nav-href="/fntd-legacy/legacy-engine">Legacy Engine</a>
     <a href="/fntd-legacy/trade-calculator" data-nav-href="/fntd-legacy/trade-calculator">Trade Calculator</a>
     <a href="/fntd-legacy/tierlist" data-nav-href="/fntd-legacy/tierlist">TierList</a>

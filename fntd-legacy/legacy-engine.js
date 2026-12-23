@@ -225,10 +225,16 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           return (u.levels || []).some(function (l) { return l.dmgBoost != null || l.rangeBoost != null; });
         });
 
-        function boostText(l) {
+        var SHINY_BOOST = 10;
+
+        function boostValue(v, name) {
+          return v == null ? 0 : Number(v) + (buffState.shiny[name] ? SHINY_BOOST : 0);
+        }
+
+        function boostText(l, name) {
           var t = [];
-          if (l.dmgBoost != null) t.push("+" + l.dmgBoost + "% DMG");
-          if (l.rangeBoost != null) t.push("+" + l.rangeBoost + "% RNG");
+          if (l.dmgBoost != null) t.push("+" + boostValue(l.dmgBoost, name) + "% DMG");
+          if (l.rangeBoost != null) t.push("+" + boostValue(l.rangeBoost, name) + "% RNG");
           return t.join(" & ");
         }
 
@@ -244,8 +250,8 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           buffState.boosts.forEach(function (name) {
             var l = boostLevel(name);
             if (!l) return;
-            dmg *= 1 + (Number(l.dmgBoost) || 0) / 100;
-            rng *= 1 + (Number(l.rangeBoost) || 0) / 100;
+            dmg *= 1 + boostValue(l.dmgBoost, name) / 100;
+            rng *= 1 + boostValue(l.rangeBoost, name) / 100;
           });
           var e = currentEnchant();
           if (e) {
@@ -797,9 +803,8 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           if (!levels.length) return { cols: [], rows: [] };
 
           var eff = getBuffEffects();
-          var support = isSupport(unit);
           var dmgMult = eff.damageMult * (isShinyMode ? SHINY_MULT : 1);
-          var rngMult = eff.rangeMult * (isShinyMode && support ? SHINY_MULT : 1);
+          var rngMult = eff.rangeMult;
 
           function has(key) { return levels.some(function (l) { return l[key] != null; }); }
           function cell(v, digits) { return v == null || !isFinite(v) ? "-" : v.toFixed(digits); }
@@ -924,7 +929,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
               var top = u.levels[u.levels.length - 1];
               opts.push({
                 value: u.name,
-                label: u.name + ": " + ((u.passives[0] || {}).title || "Boost") + " (" + boostText(u.name === selected ? boostLevel(u.name) : top) + ")",
+                label: u.name + ": " + ((u.passives[0] || {}).title || "Boost") + " (" + (u.name === selected ? boostText(boostLevel(u.name), u.name) : boostText(top)) + ")",
                 disabled: u.name !== selected && buffState.boosts.indexOf(u.name) !== -1
               });
             });
@@ -943,7 +948,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
               label.textContent = src.name + " Level";
               wrap.appendChild(label);
               wrap.appendChild(makeUESelect(src.levels.map(function (l) {
-                return { value: l.level, label: l.level + " (" + boostText(l) + ")" };
+                return { value: l.level, label: l.level + " (" + boostText(l, selected) + ")" };
               }), boostLevel(selected).level, function (v) {
                 buffState.levels[selected] = Number(v);
                 redraw();
