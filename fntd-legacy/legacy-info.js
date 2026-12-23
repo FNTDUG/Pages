@@ -4,7 +4,6 @@
   if (!panel || !overlay) return;
 
   var ENGINE = '/fntd-legacy/legacy-engine/';
-  var ICONS = 'https://images.fntduserguide.com/';
   var RARITIES = ['nightmare', 'secret', 'exclusive', 'mythic', 'epic', 'rare', 'uncommon'];
   var ATTACKS = [
     { name: 'AOE', test: /^aoe/i, desc: '' },
@@ -19,7 +18,7 @@
     { name: 'Support', test: /^support/i, desc: 'Boosts other units within its range.' }
   ];
 
-  var units = [], unitMap = {}, enchants = [], presents = {}, values = [];
+  var units = [], unitMap = {}, enchants = [], presents = {};
   var rows = [], ready = null, scrollY = 0, searchTimer = null, adDone = false;
   var spins = new Map(), FRAMES = ['/', '-', '\\', '|'];
 
@@ -144,86 +143,21 @@
       add('presents', 'Presents', p, c);
     });
   }
-  function drawShiny() {
-    var c = el('div', 'inf-card');
-    c.appendChild(head({ name: 'Shiny', rarity: 'shiny' }));
-    c.appendChild(el('p', '', '+10% Damage'));
-    c.appendChild(el('p', '', '+10% Range instead on Support units'));
-    add('shiny', 'Shiny', { name: 'Shiny', rarity: 'shiny' }, c);
-  }
-  function drawEffects() {
-    var slow = [];
-    units.forEach(function (u) {
-      (u.passives || []).forEach(function (p) { if (/slow/i.test(p.text)) slow.push({ unit: u, text: p.text }); });
-    });
-    if (!slow.length) return;
-    var item = { name: 'Slow', image: ICONS + 'slow.webp', color: 'linear-gradient(135deg,#7fc7dd,#2690b0)' };
-    var c = el('div', 'inf-card');
-    c.appendChild(head(item));
-    c.appendChild(el('p', '', 'Reduces enemy movement speed by a %'));
-    slow.forEach(function (s) {
-      var m = /(\d+%) for ([\d.]+) second/.exec(s.text);
-      var p = el('p', 'le-inf-units');
-      var a = el('a', '', s.unit.name);
-      a.href = unitUrl(s.unit.name);
-      p.appendChild(a);
-      p.appendChild(document.createTextNode(m ? ': ' + m[1] + ' for ' + m[2] + 's' : ''));
-      c.appendChild(p);
-    });
-    add('status-effects', 'Status Effects', item, c);
-  }
-  function valueLine(label, v) {
-    var d = el('div', 'le-inf-val');
-    d.appendChild(el('span', 'le-inf-kind', label));
-    d.appendChild(el('strong', '', v && v.value || 'N/A'));
-    d.appendChild(el('span', '', v && v.demand ? 'Demand ' + v.demand : ''));
-    d.appendChild(el('span', 'le-inf-state' + (v && /drop/i.test(v.state) ? ' down' : v && /ris/i.test(v.state) ? ' up' : ''), v && v.state || ''));
-    return d;
-  }
-  function drawValues() {
-    var box = byId('inf-values-inner');
-    box.textContent = '';
-    var known = values.filter(function (v) { return v.variants.some(function (x) { return x && x.value; }); }).sort(byRarity);
-    [['Units', true], ['Items', false]].forEach(function (g) {
-      var list = known.filter(function (v) { return !!unitMap[v.name.toLowerCase()] === g[1]; });
-      if (!list.length) return;
-      box.appendChild(el('div', 'inf-rgroup le-inf-group', g[0]));
-      list.forEach(function (v) {
-        var u = unitMap[v.name.toLowerCase()];
-        var item = { name: v.name, rarity: v.rarity, image: u ? u.imgNormal : v.image };
-        var c = el(u ? 'a' : 'div', 'inf-card');
-        if (u) c.href = unitUrl(u.name);
-        c.appendChild(head(item));
-        c.appendChild(valueLine(u ? 'Normal' : 'Value', v.variants[0]));
-        if (u) c.appendChild(valueLine('Shiny', v.variants[1]));
-        add('values', 'Values', item, c);
-      });
-    });
-    var left = units.length - known.filter(function (v) { return unitMap[v.name.toLowerCase()]; }).length;
-    if (!known.length) box.appendChild(el('div', 'inf-rempty', 'Values could not be loaded. Try again later.'));
-    else if (left > 0) box.appendChild(el('div', 'inf-rempty', 'The other ' + left + ' units have no value yet.'));
-  }
-
   function load() {
     if (ready) return ready;
     ready = Promise.all([
       feed('units'),
       feed('enchants').catch(function () { return []; }),
-      feed('presents').catch(function () { return {}; }),
-      window.leValues ? window.leValues().catch(function () { return {}; }) : {}
+      feed('presents').catch(function () { return {}; })
     ]).then(function (d) {
       units = d[0];
       enchants = d[1];
       presents = d[2];
-      values = Object.keys(d[3]).map(function (k) { return d[3][k]; });
       units.forEach(function (u) { unitMap[u.name.toLowerCase()] = u; });
       Array.prototype.forEach.call(panel.querySelectorAll('.rot-wait'), function (w) { w.remove(); });
       drawAttacks();
       drawEnchants();
       drawPresents();
-      drawShiny();
-      drawEffects();
-      drawValues();
     }).catch(function () {
       ready = null;
       rows = [];
@@ -267,16 +201,6 @@
   function closeDrops(except) {
     Array.prototype.forEach.call(panel.querySelectorAll('.inf-drop.open'), function (d) { if (d !== except) setDrop(d, false); });
   }
-  function setMode(m) {
-    panel.setAttribute('data-mode', m);
-    Array.prototype.forEach.call(panel.querySelectorAll('.inf-mode'), function (b) {
-      var on = b.getAttribute('data-mode') === m;
-      b.classList.toggle('on', on);
-      b.setAttribute('aria-pressed', String(on));
-    });
-    if (panel.classList.contains('searching')) clearSearch(false);
-    panel.scrollTop = 0;
-  }
   function open() {
     scrollY = window.scrollY;
     panel.classList.add('open');
@@ -297,12 +221,9 @@
 
   function go(row) {
     clearSearch(false);
-    setMode(row.section === 'values' ? 'rot' : 'info');
-    if (row.section !== 'values') {
-      var drop = byId('inf-' + row.section + '-inner').closest('.inf-drop');
-      closeDrops(drop);
-      setDrop(drop, true);
-    }
+    var drop = byId('inf-' + row.section + '-inner').closest('.inf-drop');
+    closeDrops(drop);
+    setDrop(drop, true);
     function place() {
       var stick = panel.querySelector('.inf-topstick').offsetHeight;
       panel.scrollTop += row.node.getBoundingClientRect().top - panel.getBoundingClientRect().top - stick - 14;
@@ -360,7 +281,6 @@
 
   window.ugInfoClose = close;
   window.ugInfoToggle = function () { panel.classList.contains('open') ? close() : open(); };
-  window.infMode = setMode;
   window.infToggle = function (btn) {
     var d = btn.closest('.inf-drop');
     closeDrops(d);

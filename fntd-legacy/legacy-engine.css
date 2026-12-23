@@ -779,13 +779,9 @@
   gap: 8px;
   margin-top: 10px;
 }
-#ug-info-panel .inf-reward-row,
-#ug-info-panel a.inf-card {
+#ug-info-panel .inf-reward-row {
   text-decoration: none;
   color: #f7f0e4;
-}
-#ug-info-panel a.inf-card:hover {
-  background: #2a2440;
 }
 #ug-info-panel a.inf-reward-row:hover .inf-reward-name,
 #ug-info-panel .le-inf-units a:hover {
@@ -799,32 +795,6 @@
   width: 100%;
   text-align: left;
 }
-.le-inf-val {
-  display: grid;
-  grid-template-columns: 46px 70px 1fr;
-  gap: 0 6px;
-  padding: 6px 0;
-  font-size: 13px;
-  line-height: 1.4;
-  color: #d9d2e3;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-}
-.le-inf-val strong {
-  color: #fff;
-}
-.le-inf-state {
-  grid-column: 3;
-}
-.le-inf-state:empty {
-  display: none;
-}
-.le-inf-state.down {
-  color: #ff9a9a;
-}
-.le-inf-state.up {
-  color: #6bdc7f;
-}
-html.ov #ug-info-panel .le-inf-group {
-  padding: 4px 0 0;
-  color: var(--text);
+html.ov #ug-info-panel .inf-search {
+  padding-top: 22px;
 }

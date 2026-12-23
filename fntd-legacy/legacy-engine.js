@@ -1294,7 +1294,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
 
       var valuesPromise = null;
 
-      window.leValues = function () {
+      function loadValues() {
         if (valuesPromise) return valuesPromise;
 
         function real(x) { return x == null || x === "" || x === "N/A" ? null : x; }
@@ -1310,23 +1310,18 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
 
           function entry(name) {
             var k = ueVDNorm(name);
-            return all[k] || (all[k] = { name: name, rarity: "", image: "", variants: [] });
+            return all[k] || (all[k] = { variants: [] });
           }
 
           Object.keys(feeds[0]).forEach(function (name) {
             var s = feeds[0][name];
-            var e = entry(name);
-            e.rarity = s.rarity;
-            e.image = s.image || "";
-            e.variants = [s.normal, s.shiny].filter(Boolean).map(pick);
+            entry(name).variants = [s.normal, s.shiny].filter(Boolean).map(pick);
           });
 
           Object.keys(live || {}).forEach(function (k) {
             var u = live[k];
             if (!u || !u.baseText || !Array.isArray(u.variants)) return;
-            var e = entry(u.baseText);
-            e.rarity = String(u.rarity || e.rarity).toLowerCase();
-            e.variants = u.variants.map(pick);
+            entry(u.baseText).variants = u.variants.map(pick);
           });
 
           var logs = [];
@@ -1358,7 +1353,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
         });
 
         return valuesPromise;
-      };
+      }
 
       function ueVDLoad(cb) {
         if (window.__ueVD.loaded && window.__ueVD.byBaseText) {
@@ -1377,7 +1372,7 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           cbs.forEach(function (f) { try { f(); } catch (e) {} });
         }
 
-        window.leValues()
+        loadValues()
           .then(function (all) {
             var map = {};
             Object.keys(all).forEach(function (k) { map[k] = all[k].variants; });

@@ -2854,18 +2854,13 @@ const LEGACY_INFO_HTML = (() => {
 <div id="ug-info-overlay" onclick="ugInfoClose()"></div>
 <div id="ug-info-panel" role="dialog" aria-label="Info" data-mode="info">
   <div class="inf-topstick">
-${INFO_HTML.slice(start, end)}  <div class="inf-modes">
-    <button class="inf-mode on" data-mode="info" aria-pressed="true" onclick="infMode('info')">Information</button>
-    <button class="inf-mode" data-mode="rot" aria-pressed="false" onclick="infMode('rot')">Values</button>
-  </div>
-${search}  <div id="inf-results"></div>
+${INFO_HTML.slice(start, end)}${search}  <div id="inf-results"></div>
   <div id="ug-info-body" style="flex:1">
     <div class="inf-ad ad-slot" data-ad-ph="${PANEL_AD_SLOT}"></div>
-    ${[['attack-types', 'Attack Types'], ['enchants', 'Enchants'], ['presents', 'Presents'], ['shiny', 'Shiny'], ['status-effects', 'Status Effects']].map(s => drop(s[0], s[1])).join('\n    ')}
+    ${[['attack-types', 'Attack Types'], ['enchants', 'Enchants'], ['presents', 'Presents']].map(s => drop(s[0], s[1])).join('\n    ')}
   </div>
-  <div id="inf-rot"><div class="inf-drop-inner" id="inf-values-inner"><div class="rot-wait">Loading...</div></div></div>
 </div>
-<script src="/fntd-legacy/legacy-info.js?v=20261223b"></script>`;
+<script src="/fntd-legacy/legacy-info.js?v=20261223c"></script>`;
 })();
 function legacyInfoActive(pathname) {
   const p = pathname.replace(/\.html$/, '');
