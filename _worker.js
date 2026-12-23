@@ -31,6 +31,12 @@ const MOBILE_NAV_BODY = `
   </div>
 </div>
 <div class="ug-mn-section">
+  <button class="ug-mn-section-btn" onclick="ugMnToggle(this)">FNTD Legacy <span class="ug-mn-section-arrow">/</span></button>
+  <div class="ug-mn-section-items">
+    <a href="/fntd-legacy/legacy-engine" class="ug-mn-child" data-nav-href="/fntd-legacy/legacy-engine">Legacy Engine</a>
+  </div>
+</div>
+<div class="ug-mn-section">
   <button class="ug-mn-section-btn" onclick="ugMnToggle(this)">BBN <span class="ug-mn-section-arrow">/</span></button>
   <div class="ug-mn-section-items">
     <a href="/bbn/codes"                 class="ug-mn-child" data-nav-href="/bbn/codes">Codes</a>
@@ -102,6 +108,12 @@ const DESKTOP_NAV_INNER = `
     <a href="/fntd2/boss-raids-index"     data-nav-href="/fntd2/boss-raids-index">Boss Raids &amp; Index</a>
     <a href="/fntd2/challenges"           data-nav-href="/fntd2/challenges">Challenges</a>
     <a href="/fntd2/event-story-endless"  data-nav-href="/fntd2/event-story-endless">Event Story &amp; Endless</a>
+  </div>
+</div>
+<div class="ug-tn-item">
+  <button class="ug-tn-btn" onclick="ugTnToggle(this)">FNTD Legacy <span class="ug-tn-arrow">/</span></button>
+  <div class="ug-tn-drop">
+    <a href="/fntd-legacy/legacy-engine" data-nav-href="/fntd-legacy/legacy-engine">Legacy Engine</a>
   </div>
 </div>
 <div class="ug-tn-item">
@@ -3182,6 +3194,29 @@ const INF_PROXY = {
   'faz-rating':      'https://fntd2.com/wiki_other_sections.json'
 };
 
+const LEGACY_R2 = 'https://legacy.fntduserguide.com/';
+const LEGACY_FEEDS = ['units', 'presents', 'enchants', 'values'];
+async function legacyFeed(env, url, feed) {
+  const headers = {
+    'content-type': 'application/json; charset=utf-8',
+    'access-control-allow-origin': '*',
+    'cache-control': 'public, max-age=300'
+  };
+  const up = await fetch(LEGACY_R2 + 'fntd-legacy-' + feed + '.json', {
+    cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } },
+    signal: AbortSignal.timeout(4000)
+  }).catch(() => null);
+  if (up && up.ok) {
+    const body = await up.text().catch(() => '');
+    try {
+      JSON.parse(body);
+      return new Response(body, { headers });
+    } catch (e) { }
+  }
+  const saved = await env.ASSETS.fetch(new Request(new URL('/fntd-legacy/data/' + feed + '.json', url)));
+  return new Response(saved.body, { status: saved.status, headers });
+}
+
 const ROT_UPSTREAM = 'https://tight-forest-7fdc.eyesofheavenjojo1234.workers.dev/';
 const ROT_MIRROR = 'https://images.fntduserguide.com/rotations.json';
 const ROT_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/128.0 Safari/537.36';
@@ -3555,7 +3590,7 @@ function seoOgName(p) {
   return g === 'fntd1' || g === 'fntd2' || g === 'bbn' ? g : 'home';
 }
 const SEO_CANON = { '/fntd2/patch-notes': '/patch-notes' };
-const SEO_DEEP = ['/fntd2/unit-engine', '/fntd2/tierlists-1', '/fntd2/meta-teams'];
+const SEO_DEEP = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd2/tierlists-1', '/fntd2/meta-teams'];
 const SEO_SECTIONS = {
   fntd1: { name: 'Five Nights TD', path: '/fntd1/' },
   fntd2: { name: 'Five Nights TD 2', path: '/fntd2/fntd2-directory' },
@@ -5098,7 +5133,7 @@ const PAGE_NOTES_SCRIPT = `<script>
 const PV_POP_FILES = { '404': '404', wip: 'maintenance', outage: 'outage', tip: 'tip', update: 'update' };
 const PAGE_MOVED = { '/dandys-world/roster': '/dandys-world/toons-and-twisteds', '/dandys-world/pawns-and-infecteds': '/dandys-world/toons-and-twisteds', '/fwm/grind': '/fwm/grind-methods', '/fwm/tier-list': '/fwm/tierlist', '/bbnpatchnotes': '/patch-notes/bbn-patch-notes', '/patchnotesfntd2': '/patch-notes', '/modes/clan-wars': '/fntd2/clan-wars', '/modes/meta-teams-1': '/fntd2/meta-teams', '/fntd2/meta-teams-1': '/fntd2/meta-teams', '/fntd2': '/fntd2/fntd2-directory', '/bbn': '/bbn/bite-by-night-directory', '/modes': '/fntd2/fntd2-index', '/faq-fntd2': '/fntd2/fntd2-index', '/faq-fntd1': '/fntd1/faq-fntd1', '/value-list': '/fntd2/trade-calculator', '/fntd2/tradingui': '/fntd2/trade-calculator', '/unit-image-renders': '/fntd2/unit-engine', '/dps-list': '/fntd2/unit-engine', '/tierlists-1': '/fntd2/tierlists-1', '/info-charts': '/fntd2/fntd2-index', '/fntd2/info-charts': '/fntd2/fntd2-index', '/bbn-patch-notes': '/patch-notes/bbn-patch-notes', '/info-guides/night-shift': '/fntd1/night-shift', '/bbn/terminal-survivor': '/bbn/survivor-terminal', '/fntd2/boss-raids': '/fntd2/boss-raids-index', '/old-man-consequences': '/fntd2/boss-raids-index' };
 const OV_MOVED = { '/overhaul/meta-teams': '/overhaul/fntd2/meta-teams', '/overhaul/unit-engine': '/overhaul/fntd2/unit-engine' };
-const OV_HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/overhaul/ov-base.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov.css?v=20261108a"><link rel="stylesheet" href="/overhaul/ov-kit.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov-a11y.css?v=20261021d"><script src="/overhaul/ov-a11y.js?v=20261021d"><\/script><script src="/overhaul/ov.js?v=20261107a"><\/script>';
+const OV_HEAD = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="/overhaul/ov-base.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov.css?v=20261108a"><link rel="stylesheet" href="/overhaul/ov-kit.css?v=20261021d"><link rel="stylesheet" href="/overhaul/ov-a11y.css?v=20261021d"><script src="/overhaul/ov-a11y.js?v=20261021d"><\/script><script src="/overhaul/ov.js?v=20261223a"><\/script>';
 function ovPage(path) { return !/\.[a-z0-9]+$/i.test(path) || /\.html$/i.test(path); }
 const PV_UPDATE = {
   version: '2026-10-20',
@@ -8975,6 +9010,7 @@ export default {
 
     if (url.pathname.startsWith('/inf-data/')) {
       const feed = url.pathname.slice('/inf-data/'.length);
+      if (feed.indexOf('legacy-') === 0 && LEGACY_FEEDS.includes(feed.slice(7))) return legacyFeed(env, url, feed.slice(7));
       const target = Object.prototype.hasOwnProperty.call(INF_PROXY, feed) ? INF_PROXY[feed] : null;
       if (!target) return new Response('Not found', { status: 404 });
       const up = await fetch(target, { cf: { cacheTtl: 300, cacheEverything: true } });
@@ -9057,7 +9093,7 @@ export default {
     const realPath = url.pathname;
 
     let assetReq = request;
-    const _deepBases = ['/fntd2/unit-engine', '/fntd2/tierlists-1', '/fntd2/meta-teams', '/fwm/roster', '/fwm/tech-specs', '/fwm/tierlist', '/fwm/meta-teams', '/fwm/grind-methods', '/forsaken/roster', '/dandys-world/toons-and-twisteds', '/wiki'];
+    const _deepBases = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd2/tierlists-1', '/fntd2/meta-teams', '/fwm/roster', '/fwm/tech-specs', '/fwm/tierlist', '/fwm/meta-teams', '/fwm/grind-methods', '/forsaken/roster', '/dandys-world/toons-and-twisteds', '/wiki'];
     for (let _i = 0; _i < _deepBases.length; _i++) {
       if (realPath.indexOf(_deepBases[_i] + '/') === 0) {
         assetReq = new Request(new URL(_deepBases[_i], url).toString(), request);

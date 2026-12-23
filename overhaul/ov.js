@@ -20,7 +20,7 @@
     document.head.appendChild(l);
   });
 
-  var SECTIONS = { fntd2: 'Five Nights TD 2', fntd1: 'Five Nights TD', bbn: 'Bite By Night', fwm: 'FNaF World Multiplayer', forsaken: 'Forsaken', 'dandys-world': "Dandy's World", 'patch-notes': 'Patch notes', wiki: 'Community wiki', '404': 'Error 404' };
+  var SECTIONS = { fntd2: 'Five Nights TD 2', 'fntd-legacy': 'Five Nights TD Legacy', fntd1: 'Five Nights TD', bbn: 'Bite By Night', fwm: 'FNaF World Multiplayer', forsaken: 'Forsaken', 'dandys-world': "Dandy's World", 'patch-notes': 'Patch notes', wiki: 'Community wiki', '404': 'Error 404' };
   var title = '';
   var PREFIX = { fntd1: /^FNTD ?1\s+/i, fntd2: /^FNTD ?2\s+/i, bbn: /^(BBN|Bite By Night)\s+/i, fwm: /^(FWM|FNaF World Multiplayer)\s+/i, forsaken: /^Forsaken\s+/i };
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -655,7 +655,7 @@
     window.infToggleExp.ov = true;
   }
 
-  var GAMES = [['fntd1', 'FNTD1', '/fntd1/'], ['fntd2', 'FNTD2', '/fntd2/fntd2-directory'], ['bbn', 'BBN', '/bbn/bite-by-night-directory'], ['fwm', 'FWM', '/fwm/fwm-directory'], ['forsaken', 'Forsaken', '/forsaken/forsaken-directory']];
+  var GAMES = [['fntd1', 'FNTD1', '/fntd1/'], ['fntd2', 'FNTD2', '/fntd2/fntd2-directory'], ['fntd-legacy', 'Legacy', '/fntd-legacy/legacy-engine'], ['bbn', 'BBN', '/bbn/bite-by-night-directory'], ['fwm', 'FWM', '/fwm/fwm-directory'], ['forsaken', 'Forsaken', '/forsaken/forsaken-directory']];
   function bar() {
     var main = document.getElementById('ug-main');
     if (!main || main.querySelector('.pv-bar') || !document.querySelector('#ug-content[data-layout="wide"]')) return;
