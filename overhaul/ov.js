@@ -636,6 +636,10 @@
   }
   function drops() {
     Array.prototype.forEach.call(document.querySelectorAll('.ug-mn-section-items'), fold);
+    window.ovInfoRows = infoRows;
+    infoRows();
+  }
+  function infoRows() {
     var exp = window.infToggleExp;
     if (typeof exp !== 'function' || exp.ov) return;
     window.infToggleExp = function (row, body, arr) {
