@@ -3618,7 +3618,7 @@ function seoOgName(p) {
   return g === 'fntd1' || g === 'fntd2' || g === 'bbn' ? g : 'home';
 }
 const SEO_CANON = { '/fntd2/patch-notes': '/patch-notes' };
-const SEO_DEEP = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd2/tierlists-1', '/fntd2/meta-teams'];
+const SEO_DEEP = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd-legacy/tierlist', '/fntd2/tierlists-1', '/fntd2/meta-teams'];
 const SEO_SECTIONS = {
   fntd1: { name: 'Five Nights TD', path: '/fntd1/' },
   fntd2: { name: 'Five Nights TD 2', path: '/fntd2/fntd2-directory' },
@@ -9121,7 +9121,7 @@ export default {
     const realPath = url.pathname;
 
     let assetReq = request;
-    const _deepBases = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd2/tierlists-1', '/fntd2/meta-teams', '/fwm/roster', '/fwm/tech-specs', '/fwm/tierlist', '/fwm/meta-teams', '/fwm/grind-methods', '/forsaken/roster', '/dandys-world/toons-and-twisteds', '/wiki'];
+    const _deepBases = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd-legacy/tierlist', '/fntd2/tierlists-1', '/fntd2/meta-teams', '/fwm/roster', '/fwm/tech-specs', '/fwm/tierlist', '/fwm/meta-teams', '/fwm/grind-methods', '/forsaken/roster', '/dandys-world/toons-and-twisteds', '/wiki'];
     for (let _i = 0; _i < _deepBases.length; _i++) {
       if (realPath.indexOf(_deepBases[_i] + '/') === 0) {
         assetReq = new Request(new URL(_deepBases[_i], url).toString(), request);

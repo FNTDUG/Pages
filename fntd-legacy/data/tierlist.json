@@ -1,4 +1,8 @@
 {
   "updated": "",
-  "tiers": { "S": [], "A": [], "B": [], "C": [], "D": [] }
+  "lists": {
+    "general": [],
+    "starter": [],
+    "endgame": []
+  }
 }
