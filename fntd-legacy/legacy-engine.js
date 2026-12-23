@@ -225,10 +225,9 @@ var PLACEHOLDER = "https://images.fntduserguide.com/placeholder-freddy.png";
           return (u.levels || []).some(function (l) { return l.dmgBoost != null || l.rangeBoost != null; });
         });
 
-        var SHINY_BOOST = 10;
-
         function boostValue(v, name) {
-          return v == null ? 0 : Number(v) + (buffState.shiny[name] ? SHINY_BOOST : 0);
+          if (v == null) return 0;
+          return buffState.shiny[name] ? Math.round(((100 + Number(v)) * SHINY_MULT - 100) * 10) / 10 : Number(v);
         }
 
         function boostText(l, name) {
