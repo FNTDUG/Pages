@@ -3179,7 +3179,7 @@ const INF_PROXY = {
   'titles':          'https://cosmetics.fntduserguide.com/titles.json',
   'foods':           'https://items.fntduserguide.com/foods.json',
   'potions':         'https://items.fntduserguide.com/potions.json',
-  'faz-rating':      'https://fntd2.com/wiki_other_sections.json'
+  'faz-rating':      'https://fntd2.com/fntd2/wiki_other_sections.json'
 };
 
 const ROT_UPSTREAM = 'https://tight-forest-7fdc.eyesofheavenjojo1234.workers.dev/';
