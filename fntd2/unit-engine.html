@@ -1824,7 +1824,7 @@
         for (var i = 0; i < its.length; i++) if (its[i].textContent.trim().toLowerCase() === v) { pick(its[i].textContent.trim(), e); return; }
       }, true);
       var loader = document.getElementById("ue-loader");
-      var URL_UE = "https://rawcdn.githack.com/FNTDUG/characters.json/refs/heads/main/Unit-Engine", hit = null;
+      var URL_UE = "https://raw.githubusercontent.com/FNTDUG/characters.json/refs/heads/main/Unit-Engine", hit = null;
       try { hit = JSON.parse(sessionStorage.getItem("ue-frag") || "null"); } catch (e) { hit = null; }
       (hit && hit.s && Date.now() - hit.t < 300000 ? Promise.resolve(hit.s) : fetch(URL_UE)
         .then(function(r) {

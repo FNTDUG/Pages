@@ -30,7 +30,7 @@
     <script>
     (function(){
       var loader=document.getElementById('tc-loader');
-      fetch('https://rawcdn.githack.com/FNTDUG/characters.json/refs/heads/main/trade-calculator')
+      fetch('https://raw.githubusercontent.com/FNTDUG/characters.json/refs/heads/main/trade-calculator')
         .then(function(r){if(!r.ok)throw new Error('HTTP '+r.status);return r.text();})
         .then(function(html){
           loader.innerHTML='';
