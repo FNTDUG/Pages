@@ -22,7 +22,7 @@
 
   var SECTIONS = { fntd2: 'Five Nights TD 2', 'fntd-legacy': 'Five Nights TD Legacy', fntd1: 'Five Nights TD', bbn: 'Bite By Night', fwm: 'FNaF World Multiplayer', forsaken: 'Forsaken', 'dandys-world': "Dandy's World", 'patch-notes': 'Patch notes', wiki: 'Community wiki', '404': 'Error 404' };
   var title = '';
-  var PREFIX = { fntd1: /^FNTD ?1\s+/i, fntd2: /^FNTD ?2\s+/i, bbn: /^(BBN|Bite By Night)\s+/i, fwm: /^(FWM|FNaF World Multiplayer)\s+/i, forsaken: /^Forsaken\s+/i };
+  var PREFIX = { fntd1: /^FNTD ?1\s+/i, fntd2: /^FNTD ?2\s+/i, 'fntd-legacy': /^FNTDL\s+/i, bbn: /^(BBN|Bite By Night)\s+/i, fwm: /^(FWM|FNaF World Multiplayer)\s+/i, forsaken: /^Forsaken\s+/i };
   function esc(v) { return String(v).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function gameKey() {
     var q = /[?&]game=([a-z0-9-]+)/.exec(location.search);
@@ -35,7 +35,7 @@
   if (SECTIONS[game]) h.setAttribute('data-game', game);
   function section() { return SECTIONS[game] || 'FNTD User Guide'; }
 
-  var NAV_PAGES = ['/fntd1', '/fntd2/fntd2-directory', '/bbn/bite-by-night-directory', '/fntd2/fntd2-index', '/fwm/fwm-directory', '/forsaken/forsaken-directory'];
+  var NAV_PAGES = ['/fntd1', '/fntd2/fntd2-directory', '/fntd-legacy/fntdl-directory', '/bbn/bite-by-night-directory', '/fntd2/fntd2-index', '/fwm/fwm-directory', '/forsaken/forsaken-directory'];
   var bare = NAV_PAGES.indexOf(location.pathname.replace(/^\/overhaul(?=\/|$)/, '').replace(/\.html$/, '').replace(/\/(index)?$/, '')) !== -1 || !!document.querySelector('meta[name="ov-bare"]') || (!document.querySelector('meta[name="ov-stage"]') && !!(window.matchMedia && window.matchMedia('(max-width: 960px)').matches));
   var tbar = false;
   function hlTitle(t) {
@@ -226,6 +226,9 @@
   var SCENES = {
     '/fntd2/tierlists-1': { tint: 'yellow', go: 'Open TierLists' },
     '/fntd2/fntd2-index': { tint: 'blue', go: 'Open Metas & Info' },
+    '/fntd-legacy/legacy-engine': { tint: 'yellow', go: 'Open Legacy Engine' },
+    '/fntd-legacy/trade-calculator': { tint: 'blue', go: 'Open Calculator' },
+    '/fntd-legacy/tierlist': { tint: 'pink', go: 'Open TierList' },
     '/bbn/bite-by-night-tierlists': { tint: 'pink', go: 'Open TierLists & Maps' },
     '/bbn/killer-terminal': { tint: 'green', go: 'Open the Terminals' },
     '/fntd2/codes': { tint: 'green', go: 'Open Codes' },
@@ -655,7 +658,7 @@
     window.infToggleExp.ov = true;
   }
 
-  var GAMES = [['fntd1', 'FNTD1', '/fntd1/'], ['fntd2', 'FNTD2', '/fntd2/fntd2-directory'], ['fntd-legacy', 'Legacy', '/fntd-legacy/legacy-engine'], ['bbn', 'BBN', '/bbn/bite-by-night-directory'], ['fwm', 'FWM', '/fwm/fwm-directory'], ['forsaken', 'Forsaken', '/forsaken/forsaken-directory']];
+  var GAMES = [['fntd1', 'FNTD1', '/fntd1/'], ['fntd2', 'FNTD2', '/fntd2/fntd2-directory'], ['fntd-legacy', 'FNTDL', '/fntd-legacy/fntdl-directory'], ['bbn', 'BBN', '/bbn/bite-by-night-directory'], ['fwm', 'FWM', '/fwm/fwm-directory'], ['forsaken', 'Forsaken', '/forsaken/forsaken-directory']];
   function bar() {
     var main = document.getElementById('ug-main');
     if (!main || main.querySelector('.pv-bar') || !document.querySelector('#ug-content[data-layout="wide"]')) return;
