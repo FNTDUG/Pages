@@ -1,3 +1,4 @@
+const ADS = 'off';
 
 const MOBILE_NAV_BODY = `
 <a href="/" class="ug-mn-link" data-nav-href="/">Home</a>
@@ -2461,7 +2462,7 @@ function _infRotRows(){
 }
 var INF_AD_EVERY=10,_infAdObs=null;
 function _infAdFill(ph){
-  if(!ph||ph.getAttribute('data-ad-on'))return;
+  if(${ADS !== 'on'}||!ph||ph.getAttribute('data-ad-on'))return;
   var t=document.getElementById('cleanModeToggle');
   if(t&&t.classList.contains('on'))return;
   ph.setAttribute('data-ad-on','1');
@@ -3117,6 +3118,8 @@ const ANALYTICS =
   "gtag('js', new Date());" +
   "gtag('config', 'G-VSK54B7T1G');" +
   '<\/script>';
+
+const ADS_OFF_CSS = '<style>.ad-slot,.inf-ad,.ug-rail,ins.adsbygoogle{display:none!important}</style>';
 
 const ADSENSE_LOADER =
   '<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7017245771068026" crossorigin="anonymous"><\/script>';
@@ -9111,7 +9114,7 @@ export default {
     let rw = new HTMLRewriter()
       .on('head', {
         element(el) {
-          el.append(NAV_CSS, { html: true }); if (!pvMissing) el.append('<link rel="canonical" href="' + canonUrl + '">', { html: true }); if (seo) el.append(seoHead(realPath, canonUrl, codesUpdated ? Object.assign({}, seo, { modified: codesUpdated.toISOString() }) : ssr && ssr.meta, url.origin), { html: true }); el.append(SEO_CSS, { html: true }); el.append(HOME_ICONS, { html: true }); el.append(ANALYTICS, { html: true }); el.append(SOUND_GOVERNOR, { html: true }); el.append(ASSET_GUARD, { html: true }); el.append(ADSENSE_LOADER, { html: true });
+          el.append(NAV_CSS, { html: true }); if (!pvMissing) el.append('<link rel="canonical" href="' + canonUrl + '">', { html: true }); if (seo) el.append(seoHead(realPath, canonUrl, codesUpdated ? Object.assign({}, seo, { modified: codesUpdated.toISOString() }) : ssr && ssr.meta, url.origin), { html: true }); el.append(SEO_CSS, { html: true }); el.append(HOME_ICONS, { html: true }); el.append(ANALYTICS, { html: true }); el.append(SOUND_GOVERNOR, { html: true }); el.append(ASSET_GUARD, { html: true }); el.append(ADS === 'on' ? ADSENSE_LOADER : ADS_OFF_CSS, { html: true });
           if (fkChar) el.append('<meta name="ov-bare" content="1"><style>html.fk-char,html.fk-char body,html.fk-char.fk-on.ov:has(#ug-content[data-hdr]),html.fk-char.fk-on.ov[data-theme]:has(#ug-content[data-hdr]){background:#000!important}html.fk-char #ug-main{visibility:hidden}html.fk-char .fk-detail{visibility:visible}html.fk-char #ug-hamburger,html.fk-char #ug-info-btn,html.fk-char #ug-sound-btn,html.fk-char .ntf-bell{display:none!important}.fk-cover{position:fixed;inset:0;z-index:2147483600;background:#000;pointer-events:none;animation:fk-cover-x 0s 8s forwards}@keyframes fk-cover-x{to{visibility:hidden}}</style>', { html: true });
           if (ssr && ssr.fwChar) el.append('<meta name="ov-bare" content="1">' + FWM_PRE_CSS + (ssr.fwWorld.bg ? '<link rel="preload" as="image" href="' + seoAttr(ssr.fwWorld.bg) + '">' : ''), { html: true });
           if (!isOvHome) el.append(OV_HEAD, { html: true });
@@ -9152,6 +9155,9 @@ export default {
       })
       .on('div.ad-slot, div#ug-hero', {
         element(el) { if ((ssr && ssr.fwChar) || fkChar) el.remove(); }
+      })
+      .on('.ad-slot, ins.adsbygoogle', {
+        element(el) { if (ADS !== 'on') el.remove(); }
       })
       .on('div#ug-content', {
         element(el) {
@@ -9207,7 +9213,7 @@ export default {
           el.append(noInfoPanel || pvMissing ? pollHtml.replace('data-auto="1"', 'data-auto="0"') : pollHtml, { html: true });
           el.append(OUTAGE_SCRIPT, { html: true });
           el.append(REWARD_TIP, { html: true });
-          if (!(ssr && ssr.fwChar) && !fkChar) {
+          if (ADS === 'on' && !(ssr && ssr.fwChar) && !fkChar) {
             el.append(RAIL_HTML, { html: true });
             el.append(CONTENT_AD_HTML, { html: true });
           }
@@ -9216,7 +9222,7 @@ export default {
             el.append('<script>window.PV_UPD=' + JSON.stringify(pageUpds || {}) + '<\/script>' + ACTIVE_SCRIPT, { html: true });
           }
           el.append(pvPopupHtml(pvMissing ? '' : wipActive(realPath) ? 'wip' : '', pvMissing), { html: true });
-          if (xdActive(realPath)) el.append(XDISMISS_HTML, { html: true });
+          if (ADS === 'on' && xdActive(realPath)) el.append(XDISMISS_HTML, { html: true });
         }
       });
     if (seo) {
