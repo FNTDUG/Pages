@@ -37,9 +37,7 @@
   }
   try { hit = JSON.parse(sessionStorage.getItem("ltl-js") || "null"); } catch (e) { hit = null; }
   if (hit && hit.s && Date.now() - hit.t < 300000) { run(hit.s); return; }
-  text("https://raw.githubusercontent.com/FNTDUG/characters.json/refs/heads/main/legacy-tierlist.js").catch(function () {
-    return text("/fntd-legacy/data/legacy-tierlist.js.txt");
-  }).then(function (t) {
+  text("https://raw.githubusercontent.com/FNTDUG/characters.json/refs/heads/main/legacy-tierlist.js").then(function (t) {
     try { sessionStorage.setItem("ltl-js", JSON.stringify({ t: Date.now(), s: t })); } catch (e) {}
     run(t);
   }).catch(function (e) {
