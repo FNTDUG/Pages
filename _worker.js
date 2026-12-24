@@ -5279,7 +5279,7 @@ const NOTIFY_HTML = `
 
   var POPUP = {
     delay: 5,
-    snoozeHours: 1
+    snoozeHours: 24
   };
   var KEY = 'BLPdnNvnZaN3D4LjSIDqrNjaCb4vXJI0F9abZ84MvNzu2I4eaci5H7H7i2E19vkeJkaIJaLd0XkD-n00umI3ZaY';
   var GAMES = [
@@ -5817,6 +5817,7 @@ const NOTIFY_HTML = `
       pending = false;
       if (!due()) return;
       shownAt = Date.now();
+      store('ntf:snooze', shownAt);
       open('ask', !desktop.matches);
     }, POPUP.delay * 1000);
   }
