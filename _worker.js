@@ -3226,6 +3226,7 @@ const INF_PROXY = {
 };
 
 const LEGACY_R2 = 'https://legacy.fntduserguide.com/';
+const LEGACY_UNITS = 'https://raw.githubusercontent.com/FNTDUG/characters.json/main/legacy-json';
 const LEGACY_FEEDS = ['units', 'presents', 'enchants', 'values'];
 async function legacyFeed(env, url, feed) {
   const headers = {
@@ -3233,6 +3234,17 @@ async function legacyFeed(env, url, feed) {
     'access-control-allow-origin': '*',
     'cache-control': 'public, max-age=300'
   };
+  if (feed === 'units') {
+    const own = await fetch(LEGACY_UNITS, {
+      cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } },
+      signal: AbortSignal.timeout(4000)
+    }).catch(() => null);
+    const text = own && own.ok ? await own.text().catch(() => '') : '';
+    try {
+      const list = JSON.parse(text);
+      if (Array.isArray(list) && list.length && list.every(u => u && u.name)) return new Response(text, { headers });
+    } catch (e) { }
+  }
   const up = await fetch(LEGACY_R2 + 'fntd-legacy-' + feed + '.json', {
     cf: { cacheEverything: true, cacheTtlByStatus: { '200-299': 300, '300-599': 60 } },
     signal: AbortSignal.timeout(4000)
@@ -5112,7 +5124,7 @@ const SITEMAP_DATA = {
   '/fntd2/event-story-endless': ['metas.json'],
   '/fntd2/unit-engine': ['json', 'Unit-Engine'],
   '/fntd2/trade-calculator': ['trade-calculator', 'json'],
-  '/fntd-legacy/legacy-engine': ['Legacy-Engine', 'legacy-last-updated'],
+  '/fntd-legacy/legacy-engine': ['legacy-json', 'Legacy-Engine', 'legacy-last-updated'],
   '/fntd-legacy/tierlist': ['legacy-tierlist.js'],
   '/patch-notes': ['patchnotesfntd2.html'],
   '/fwm/roster': ['fnafworld.json'],
