@@ -4331,6 +4331,8 @@ const UPD_GH = {
   'patchnotesfwm.json': ['/patch-notes/fwm-patch-notes'],
   'patchnotesforsaken.json': ['/patch-notes/forsaken-patch-notes'],
   'last-updated': ['/fntd2/unit-engine'],
+  'legacy-tierlist.js': ['/fntd-legacy/tierlist'],
+  'legacy-last-updated': ['/fntd-legacy/legacy-engine'],
   'fnafworld.json': ['/fwm/roster'],
   'fnafworldspecs.json': ['/fwm/tech-specs'],
   'fnafworldtiers.json': ['/fwm/tierlist'],

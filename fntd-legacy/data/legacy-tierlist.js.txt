@@ -1,12 +1,116 @@
 (function () {
   var root = document.getElementById('ltl');
-  if (!root) return;
+  if (!root || root.querySelector('.lt-board')) return;
+
+  var cfg = {
+    "updated": "",
+    "lists": {
+      "general": [
+      ],
+      "starter": [
+      ],
+      "endgame": [
+      ]
+    },
+    "enchants": {
+      "general": {
+      },
+      "starter": {
+      },
+      "endgame": {
+      }
+    },
+    "msg": {
+      "general": {
+      },
+      "starter": {
+      },
+      "endgame": {
+      }
+    },
+    "notes": {
+      "general": "The best units overall.",
+      "starter": "The best units to place first.",
+      "endgame": "The best units for late waves."
+    }
+  };
+
   var SIZE = 10;
   var LISTS = [
-    { key: 'general', name: 'General', about: 'The best units overall.' },
-    { key: 'starter', name: 'Starter', about: 'The best units to place first.' },
-    { key: 'endgame', name: 'Endgame', about: 'The best units for late waves.' }
+    { key: 'general', name: 'General' },
+    { key: 'starter', name: 'Starter' },
+    { key: 'endgame', name: 'Endgame' }
   ];
+  var CSS = [
+    '#ltl{font-family:var(--font-body,\'Space Grotesk\',sans-serif);color:var(--text);max-width:1000px;margin:0 auto}',
+    '#ltl *{box-sizing:border-box}',
+    '#ltl :focus-visible{outline:3px solid var(--blue);outline-offset:2px}',
+    '#ltl .lt-board{background:#12141b url(https://images.fntduserguide.com/carbon-fiber-background.jpg) center/cover no-repeat;border:3px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}',
+    '#ltl .lt-top{display:flex;align-items:center;gap:18px;padding:16px 18px;background:var(--surface)}',
+    '#ltl .lt-logo{flex:none;width:90px;height:75px;image-rendering:pixelated}',
+    '#ltl .lt-words{flex:1;min-width:0}',
+    '#ltl .lt-title{margin:0;font:400 34px/1.15 \'Archivo Black\',sans-serif;letter-spacing:0;text-transform:uppercase;color:var(--text)}',
+    '#ltl .lt-hl{display:inline-block;padding:1px 8px 2px;color:#1d2228;background:var(--yellow);border:3px solid var(--ink)}',
+    '#ltl .lt-site{margin:7px 0 0;font-size:16px;font-weight:700;line-height:1.3;color:var(--text)}',
+    '#ltl .lt-side{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:10px}',
+    '#ltl .lt-save{display:inline-flex;align-items:center;gap:9px;height:44px;padding:0 14px;font:700 15px/1 var(--font-body,\'Space Grotesk\',sans-serif);color:var(--text);background:var(--surface);border:3px solid var(--ink);border-radius:0;box-shadow:3px 3px 0 var(--ink);cursor:pointer;transition:transform .12s,box-shadow .12s}',
+    '#ltl .lt-save:hover{transform:translate(-1px,-1px);box-shadow:4px 4px 0 var(--ink)}',
+    '#ltl .lt-save:active{transform:translate(3px,3px);box-shadow:none}',
+    '#ltl .lt-date{margin:0;font-size:14px;line-height:1.3;color:var(--text)}',
+    '#ltl .lt-tabs{display:grid;grid-template-columns:repeat(3,1fr);border-top:3px solid var(--ink);border-bottom:3px solid var(--ink);background:var(--ink);gap:3px}',
+    '#ltl .lt-tab{height:52px;padding:0 6px;font:400 17px/1 \'Archivo Black\',sans-serif;text-transform:uppercase;color:var(--text);background:var(--surface2);border:0;border-radius:0;cursor:pointer}',
+    '#ltl .lt-tab:hover{background:var(--surface)}',
+    '#ltl .lt-tab[aria-selected=true]{color:#1d2228;background:var(--acc)}',
+    '#ltl .lt-tab:focus-visible{outline-offset:-6px;outline-color:#1d2228}',
+    '#ltl .lt-stage{padding:0 18px 20px}',
+    '#ltl .lt-about{margin:0;padding:16px 18px 14px;font-size:16px;font-weight:500;line-height:1.4;text-align:center;color:#f7f0e4;text-shadow:0 1px 6px #000}',
+    '#ltl .lt-list{display:grid;grid-template:repeat(5,1fr)/repeat(2,minmax(0,1fr));grid-auto-flow:column;gap:14px 18px;margin:0;padding:0;list-style:none}',
+    '#ltl .lt-slot{min-width:0;margin:0;padding:0}',
+    '#ltl .lt-slot::before,#ltl .lt-slot::marker{content:none}',
+    '#ltl .lt-card{display:grid;grid-template-columns:116px minmax(0,1fr);gap:16px;align-items:center;height:100%;color:#f7f0e4;text-decoration:none;background:rgba(18,20,27,.78)}',
+    '#ltl .lt-art{position:relative;display:block;padding:3px;transition:transform .12s}',
+    '#ltl .lt-art img,#ltl .lt-logo{margin:0!important}',
+    '#ltl .lt-art img{display:block;width:100%;height:auto;aspect-ratio:1}',
+    '#ltl a.lt-card:hover .lt-art{transform:translateX(3px)}',
+    '#ltl a.lt-card:hover .lt-name{text-decoration:underline;text-underline-offset:3px}',
+    '#ltl .lt-rank{position:absolute;z-index:1;top:-5px;left:-5px;padding:6px 9px;font:400 18px/1 \'Archivo Black\',sans-serif;color:#1d2228;background:#f7f0e4;border:3px solid #12141b}',
+    '#ltl .lt-r1 .lt-rank{background:#ffd23f}',
+    '#ltl .lt-r2 .lt-rank{background:#c9d3df}',
+    '#ltl .lt-r3 .lt-rank{background:#e8965a}',
+    '#ltl .lt-cost{position:absolute;left:3px;bottom:3px;padding:4px 6px;font-size:13px;font-weight:700;line-height:1;color:#5dff8f;background:#12141b}',
+    '#ltl .lt-text{display:flex;flex-direction:column;gap:3px;padding:8px 12px 8px 0}',
+    '#ltl .lt-name{font-size:18px;font-weight:700;line-height:1.25}',
+    '#ltl .lt-type{font-size:14px;line-height:1.3;color:#c3bdd0}',
+    '#ltl .lt-ench{font-size:14px;font-weight:700;line-height:1.3}',
+    '#ltl .lt-ench i{display:inline-block;width:9px;height:9px;margin-right:6px}',
+    '#ltl .lt-note{font-size:14px;font-weight:500;line-height:1.3;color:#ffa45b}',
+    '#ltl .is-open .lt-art{aspect-ratio:1;border:3px dashed #5a6076;padding:0}',
+    '#ltl .lt-q{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font:400 34px/1 \'Archivo Black\',sans-serif;color:#8d93a9}',
+    '#ltl .is-new .lt-slot{animation:ltIn .18s steps(4) both}',
+    '@keyframes ltIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}',
+    '#ltl .lt-board.is-shot{width:1000px;box-shadow:none}',
+    '#ltl .is-shot .lt-save{display:none}',
+    '#ltl .is-shot .lt-slot{animation:none}',
+    '@media(max-width:700px){',
+    '#ltl .lt-top{flex-wrap:wrap;gap:12px 14px;padding:14px}',
+    '#ltl .lt-logo{width:60px;height:50px}',
+    '#ltl .lt-title{font-size:24px}',
+    '#ltl .lt-hl{padding:0 6px 1px}',
+    '#ltl .lt-site{margin-top:5px;font-size:14px}',
+    '#ltl .lt-side{flex:1 1 100%;flex-direction:row;align-items:center;justify-content:space-between}',
+    '#ltl .lt-tab{height:50px;font-size:14px}',
+    '#ltl .lt-stage{padding:0 12px 14px}',
+    '#ltl .lt-about{padding:14px 12px}',
+    '#ltl .lt-list{display:block}',
+    '#ltl .lt-slot{margin-bottom:12px}',
+    '#ltl .lt-slot:last-child{margin-bottom:0}',
+    '#ltl .lt-card{grid-template-columns:96px minmax(0,1fr);gap:14px}',
+    '#ltl .lt-rank{padding:5px 8px;font-size:16px}',
+    '#ltl .lt-cost{font-size:12px}',
+    '#ltl .lt-name{font-size:17px}',
+    '}',
+    '@media(prefers-reduced-motion:reduce){#ltl .is-new .lt-slot{animation:none}#ltl .lt-art,#ltl .lt-save{transition:none}}'
+  ].join('\n');
   var RAR = {
     exclusive: ['linear-gradient(180deg,#8CFFCB 0%,#14735B 25.1%,#33E7FF 50%,#154A76 74.6%,#4FA4FF 100%)', '#0A2E33'],
     nightmare: ['linear-gradient(180deg,#6a3bc9,#3d2a66)', '#0C0715'],
@@ -16,13 +120,10 @@
     rare: ['linear-gradient(180deg,#2244B0,#57A4FE)', '#0C172B'],
     uncommon: ['linear-gradient(180deg,#3FFF8E,#5CFF4E)', '#103316']
   };
-  var ORDER = Object.keys(RAR);
-  var KEY = 'fntdl-top10-draft';
   var BASE = '/fntd-legacy/tierlist';
   var CAMERA = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M2 7h5l2-3h6l2 3h5v13H2z"></path><circle cx="12" cy="13" r="4"></circle></svg>';
-  var edit = /[?&]edit\b/.test(location.search);
-  var units = [], byName = {}, enchants = {}, lists = {}, saved = null, updated = '', mode = 'general', animate = false;
-  var board, tabs = {}, about, grid, editor, status;
+  var byName = {}, enchants = {}, lists = {}, mode = 'general', animate = false;
+  var board, tabs = {}, about, grid;
 
   function el(tag, cls, text) {
     var e = document.createElement(tag);
@@ -35,18 +136,17 @@
   function info(key) { return LISTS.filter(function (l) { return l.key === key; })[0]; }
   function kind(u) { return String(u.attackType || '').replace(/\s*\d+$/, '').replace(/aoe/i, 'AOE'); }
   function price(u) { var l = (u.levels || [])[0]; return l && l.cost != null ? '$' + Number(l.cost).toLocaleString('en-US') : ''; }
-  function clean(src) {
-    var out = {};
+  function readLists() {
     LISTS.forEach(function (l) {
-      var seen = {}, rows = (src && src[l.key]) || [];
-      out[l.key] = [];
+      var names = cfg.lists[l.key] || [], ench = cfg.enchants[l.key] || {}, msg = cfg.msg[l.key] || {};
+      lists[l.key] = [];
       for (var i = 0; i < SIZE; i++) {
-        var r = rows[i] || {}, ok = byName[r.name] && !seen[r.name];
-        if (ok) seen[r.name] = 1;
-        out[l.key].push(ok ? { name: r.name, enchant: enchants[r.enchant] ? r.enchant : '', note: String(r.note || '') } : { name: '', enchant: '', note: '' });
+        var n = names[i] || '';
+        if (n && !byName[n]) { console.warn('Legacy tierlist: no unit called "' + n + '"'); n = ''; }
+        if (n && ench[n] && !enchants[ench[n]]) console.warn('Legacy tierlist: no enchant called "' + ench[n] + '"');
+        lists[l.key].push({ name: n, enchant: ench[n] || '', note: msg[n] || '' });
       }
     });
-    return out;
   }
 
   function slot(row, i) {
@@ -91,14 +191,14 @@
     return li;
   }
   function draw() {
-    var l = info(mode), any = lists[mode].some(function (r) { return r.name; });
+    var note = cfg.notes[mode] || '', any = lists[mode].some(function (r) { return r.name; });
     LISTS.forEach(function (x) {
       var on = x.key === mode;
       tabs[x.key].setAttribute('aria-selected', String(on));
       tabs[x.key].tabIndex = on ? 0 : -1;
     });
     grid.setAttribute('aria-labelledby', 'lt-tab-' + mode);
-    about.textContent = l.about + (any ? '' : ' Rankings are still being decided.');
+    about.textContent = (note + (any ? '' : ' Rankings are still being decided.')).trim();
     var list = grid.firstChild;
     list.textContent = '';
     list.classList.toggle('is-new', animate);
@@ -110,7 +210,6 @@
     mode = key;
     animate = true;
     draw();
-    if (editor) drawEditor();
     if (focus) tabs[key].focus();
     try { history.replaceState(null, '', BASE + (key === 'general' ? '' : '/' + key) + location.search); } catch (e) { }
   }
@@ -183,7 +282,7 @@
     save.innerHTML = CAMERA + '<span aria-live="polite">Save image</span>';
     save.addEventListener('click', function () { shoot(save); });
     side.appendChild(save);
-    if (updated) side.appendChild(el('p', 'lt-date', 'Last updated ' + updated));
+    if (cfg.updated) side.appendChild(el('p', 'lt-date', 'Last updated ' + cfg.updated));
     top.appendChild(logo);
     top.appendChild(words);
     top.appendChild(side);
@@ -218,118 +317,19 @@
     root.appendChild(board);
   }
 
-  function keep() {
-    try { localStorage.setItem(KEY, JSON.stringify(lists)); } catch (e) { }
-    draw();
-  }
-  function field(label, node) { node.setAttribute('aria-label', label); return node; }
-  function drawEditor() {
-    var rows = lists[mode], body = editor.querySelector('.lt-rows');
-    editor.querySelector('h3').textContent = 'Edit ' + info(mode).name;
-    body.textContent = '';
-    rows.forEach(function (r, i) {
-      var line = el('div', 'lt-line'), place = ordinal(i + 1), who = el('select'), ench = el('select'), note = el('input'), up = el('button', '', '\u2191'), down = el('button', '', '\u2193');
-      who.appendChild(new Option('No unit', ''));
-      units.forEach(function (u) {
-        var at = rows.map(function (x) { return x.name; }).indexOf(u.name);
-        who.appendChild(new Option(u.name + (at !== -1 && at !== i ? ' (now ' + ordinal(at + 1) + ')' : ''), u.name));
-      });
-      who.value = r.name;
-      who.addEventListener('change', function () {
-        var old = rows.map(function (x) { return x.name; }).indexOf(who.value);
-        if (who.value && old !== -1) { var t = rows[old]; rows[old] = r; rows[i] = t; }
-        else { r.name = who.value; r.enchant = ''; r.note = ''; }
-        keep();
-        drawEditor();
-      });
-      ench.appendChild(new Option('No enchant', ''));
-      Object.keys(enchants).forEach(function (n) { ench.appendChild(new Option(n, n)); });
-      ench.value = r.enchant;
-      ench.addEventListener('change', function () { r.enchant = ench.value; keep(); });
-      note.type = 'text';
-      note.maxLength = 40;
-      note.placeholder = 'Short note';
-      note.value = r.note;
-      note.addEventListener('input', function () { r.note = note.value; keep(); });
-      ench.disabled = note.disabled = !r.name;
-      [[up, -1, 'up'], [down, 1, 'down']].forEach(function (m) {
-        m[0].type = 'button';
-        m[0].disabled = i + m[1] < 0 || i + m[1] >= SIZE;
-        m[0].addEventListener('click', function () {
-          rows.splice(i + m[1], 0, rows.splice(i, 1)[0]);
-          keep();
-          drawEditor();
-          var again = body.children[i + m[1]].querySelectorAll('button')[m[1] < 0 ? 0 : 1];
-          if (!again.disabled) again.focus();
-        });
-        field('Move ' + place + ' ' + m[2], m[0]);
-      });
-      line.appendChild(el('b', '', place));
-      line.appendChild(field(place + ' unit', who));
-      line.appendChild(field(place + ' best enchant', ench));
-      line.appendChild(field(place + ' note', note));
-      line.appendChild(up);
-      line.appendChild(down);
-      body.appendChild(line);
-    });
-  }
-  function output() {
-    var d = new Date(), out = { updated: d.getMonth() + 1 + '/' + d.getDate() + '/' + String(d.getFullYear()).slice(2), lists: {} };
-    LISTS.forEach(function (l) {
-      var rows = lists[l.key].map(function (r) {
-        var x = r.name ? { name: r.name } : {};
-        if (r.name && r.enchant) x.enchant = r.enchant;
-        if (r.name && r.note.trim()) x.note = r.note.trim();
-        return x;
-      });
-      while (rows.length && !rows[rows.length - 1].name) rows.pop();
-      out.lists[l.key] = rows;
-    });
-    return JSON.stringify(out, null, 2);
-  }
-  function buildEditor() {
-    editor = el('section', 'lt-edit');
-    var acts = el('div', 'lt-acts'), copy = el('button', 'lt-go', 'Copy all lists'), reset = el('button', '', 'Start over');
-    copy.type = reset.type = 'button';
-    editor.appendChild(el('h3'));
-    editor.appendChild(el('p', '', 'Choose a unit for each place. Switch lists with the tabs above. Changes stay in this browser until you copy them.'));
-    editor.appendChild(el('div', 'lt-rows'));
-    copy.addEventListener('click', function () {
-      var text = output();
-      navigator.clipboard.writeText(text).then(function () { status.textContent = 'Copied'; }, function () { window.prompt('Copy this:', text); });
-    });
-    reset.addEventListener('click', function () {
-      if (!window.confirm('Put all three lists back to the published ones?')) return;
-      try { localStorage.removeItem(KEY); } catch (e) { }
-      lists = clean(saved);
-      draw();
-      drawEditor();
-      status.textContent = '';
-    });
-    status = el('span', 'lt-status');
-    status.setAttribute('aria-live', 'polite');
-    acts.appendChild(copy);
-    acts.appendChild(reset);
-    acts.appendChild(status);
-    editor.appendChild(acts);
-    root.appendChild(editor);
-    drawEditor();
-  }
+  var style = el('style');
+  style.textContent = CSS;
+  document.head.appendChild(style);
 
-  Promise.all([get('/inf-data/legacy-units'), get('/fntd-legacy/data/tierlist.json'), get('/inf-data/legacy-enchants').catch(function () { return []; })]).then(function (d) {
-    units = d[0].slice().sort(function (a, b) { return ORDER.indexOf(a.rarity) - ORDER.indexOf(b.rarity) || a.name.localeCompare(b.name); });
-    units.forEach(function (u) { byName[u.name] = u; });
-    d[2].forEach(function (e) { enchants[e.name] = e; });
-    saved = d[1].lists;
-    updated = d[1].updated || '';
-    var draft = null, seg = (location.pathname.match(/\/tierlist\/([^\/?#]+)/) || [])[1];
-    if (edit) { try { draft = JSON.parse(localStorage.getItem(KEY)); } catch (e) { } }
+  Promise.all([get('/inf-data/legacy-units'), get('/inf-data/legacy-enchants').catch(function () { return []; })]).then(function (d) {
+    d[0].forEach(function (u) { byName[u.name] = u; });
+    d[1].forEach(function (e) { enchants[e.name] = e; });
+    var seg = (location.pathname.match(/\/tierlist\/([^\/?#]+)/) || [])[1];
     if (seg && info(seg.toLowerCase())) mode = seg.toLowerCase();
-    lists = clean(draft || saved);
+    readLists();
     root.textContent = '';
     build();
     draw();
-    if (edit) buildEditor();
   }).catch(function (e) {
     root.textContent = 'The tierlist could not load. Please refresh.';
     console.error('Legacy tierlist:', e);
