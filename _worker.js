@@ -3595,7 +3595,7 @@ async function pushSend(request, env) {
 const SITE_URL = 'https://www.fntduserguide.com';
 const SITE_NAME = 'FNTD User Guide';
 const SEO_OG_V = 10;
-const SEO_OG_ALT = { home: 'FNTD User Guide: many guides, one hub', fntd1: 'FNTD1 Guide on the FNTD User Guide', fntd2: 'FNTD2 Guide on the FNTD User Guide', 'fntd2-codes': 'FNTD2 Codes on the FNTD User Guide', bbn: 'BBN Guide on the FNTD User Guide', 'bbn-codes': 'BBN Codes on the FNTD User Guide', fwm: 'FWM Roster on the FNTD User Guide', 'fwm-specs': 'FWM Tech Specs on the FNTD User Guide', 'fwm-meta': 'FWM Meta Teams on the FNTD User Guide', 'fwm-tiers': 'FWM TierList on the FNTD User Guide', forsaken: 'The Forsaken on the FNTD User Guide', 'forsaken-tiers': 'Forsaken TierLists & Maps on the FNTD User Guide', 'forsaken-comps': 'Forsaken Meta Comps on the FNTD User Guide', 'forsaken-guide': 'Forsaken Guide on the FNTD User Guide', 'fwm-grind-methods': 'FWM Grind Methods on the FNTD User Guide', 'fwm-minigames': 'FWM Minigames on the FNTD User Guide', 'fwm-guide': 'FWM Guide on the FNTD User Guide' };
+const SEO_OG_ALT = { home: 'FNTD User Guide: many guides, one hub', fntd1: 'FNTD1 Guide on the FNTD User Guide', fntd2: 'FNTD2 Guide on the FNTD User Guide', 'fntd2-codes': 'FNTD2 Codes on the FNTD User Guide', bbn: 'BBN Guide on the FNTD User Guide', 'bbn-codes': 'BBN Codes on the FNTD User Guide', fwm: 'FWM Roster on the FNTD User Guide', 'fwm-specs': 'FWM Tech Specs on the FNTD User Guide', 'fwm-meta': 'FWM Meta Teams on the FNTD User Guide', 'fwm-tiers': 'FWM TierList on the FNTD User Guide', forsaken: 'The Forsaken on the FNTD User Guide', 'forsaken-tiers': 'Forsaken TierLists & Maps on the FNTD User Guide', 'forsaken-comps': 'Forsaken Meta Comps on the FNTD User Guide', 'forsaken-guide': 'Forsaken Guide on the FNTD User Guide', 'fwm-grind-methods': 'FWM Grind Methods on the FNTD User Guide', 'fwm-minigames': 'FWM Minigames on the FNTD User Guide', 'fwm-guide': 'FWM Guide on the FNTD User Guide', legacy: 'Legacy Guide on the FNTD User Guide', 'legacy-engine': 'Legacy Engine on the FNTD User Guide', 'legacy-trade': 'Legacy Trade Calculator on the FNTD User Guide', 'legacy-tiers': 'Legacy TierList on the FNTD User Guide' };
 function seoOgName(p) {
   if (p === '/fntd2/codes' || p === '/bbn/codes') return p.split('/')[1] + '-codes';
   if (p === '/patch-notes') return 'fntd2';
@@ -3610,6 +3610,10 @@ function seoOgName(p) {
   if (p === '/forsaken/meta-comps') return 'forsaken-comps';
   if (p === '/forsaken/forsaken-directory') return 'forsaken-guide';
   if (p.indexOf('/forsaken/') === 0) return 'forsaken';
+  if (p === '/fntd-legacy/legacy-engine' || p.indexOf('/fntd-legacy/legacy-engine/') === 0) return 'legacy-engine';
+  if (p === '/fntd-legacy/trade-calculator') return 'legacy-trade';
+  if (p === '/fntd-legacy/tierlist' || p.indexOf('/fntd-legacy/tierlist/') === 0) return 'legacy-tiers';
+  if (p.indexOf('/fntd-legacy/') === 0) return 'legacy';
   if (p === '/patch-notes/fntd1-1') return 'fntd1';
   if (p === '/patch-notes/bbn-patch-notes') return 'bbn';
   if (p === '/patch-notes/fwm-patch-notes') return 'fwm';
@@ -3622,6 +3626,7 @@ const SEO_DEEP = ['/fntd2/unit-engine', '/fntd-legacy/legacy-engine', '/fntd-leg
 const SEO_SECTIONS = {
   fntd1: { name: 'Five Nights TD', path: '/fntd1/' },
   fntd2: { name: 'Five Nights TD 2', path: '/fntd2/fntd2-directory' },
+  'fntd-legacy': { name: 'Five Nights TD Legacy', path: '/fntd-legacy/fntdl-directory' },
   bbn: { name: 'Bite By Night', path: '/bbn/bite-by-night-directory' },
   fwm: { name: 'FNaF World Multiplayer', path: '/fwm/fwm-directory' },
   forsaken: { name: 'Forsaken', path: '/forsaken/forsaken-directory' },
@@ -3657,6 +3662,10 @@ const SEO_PAGES = {
   '/fntd1/night-shift': ['FNTD1 Night Shift: Best Teams & Placements', 'Five Nights TD (Roblox) Night Shift guide: the best teams for Night 1 and Night 2 and map layouts with unit placements for macroing.'],
   '/fntd1/faq-fntd1': ['FNTD1 FAQ & Codes: Five Nights TD Roblox Questions', 'Five Nights TD (Roblox) FAQ: every code, rare unit drop rates, the best enchants, stun vs true stun, unit transfers and whether FNTD1 still gets updates.'],
   '/patch-notes/fntd1-1': ['FNTD1 Guide Patch Notes | FNTD User Guide', 'Changelog for the Five Nights TD pages of the FNTD User Guide: chart, tier list and meta team updates, newest first.'],
+  '/fntd-legacy/fntdl-directory': ['FNTDL Wiki & Guide: Five Nights TD Legacy (Roblox)', 'The Five Nights TD Legacy (FNTDL) wiki and guide for the Roblox FNaF tower defense game: unit stats, trade values, enchants, presents and a top 10 tier list.'],
+  '/fntd-legacy/legacy-engine': ['FNTDL Units Wiki & Legacy Engine: Stats, DPS & Value', 'The Five Nights TD Legacy units wiki for Roblox: how to get every unit, its stats, passives, enchants, a DPS calculator with boosts and its trade value.'],
+  '/fntd-legacy/trade-calculator': ['FNTDL Values & Trade Calculator: Five Nights TD Legacy', 'Five Nights TD Legacy trading values for Roblox: add units, tickets and presents to both sides to see whether a trade is a win, a loss or fair.'],
+  '/fntd-legacy/tierlist': ['FNTDL Tier List: Best Five Nights TD Legacy Units', 'Five Nights TD Legacy (FNTDL) tier list for Roblox: the 10 best units ranked 1st to 10th in general, for starters and for the endgame.'],
   '/bbn/bite-by-night-directory': ['Bite By Night Wiki & Guide: Roblox FNaF Horror (BBN)', 'The Bite By Night wiki and guide for the Roblox FNaF horror game: Killer, Survivor and map tier lists, plus Killer and Survivor Terminals with stats.'],
   '/bbn/bite-by-night-tierlists': ['Bite By Night Tier List: Killers, Survivors & Maps', 'Bite By Night (Roblox) tier lists for Killers, Solo and Team Survivors, plus killer and survivor map tier lists, ranked by mid to high skill players.'],
   '/bbn/killer-terminal': ['Bite By Night Killer Terminal: Killer Stats & Info', 'A Bite By Night (Roblox) killer wiki styled as a retro terminal: Mimic, Springtrap and Ennard abilities, passives, hardware, voice lines and skins.'],
@@ -3749,6 +3758,7 @@ function seoHead(pathname, canonUrl, over, origin) {
 const SEO_GAMES = {
   fntd2: { '@type': 'VideoGame', '@id': SITE_URL + '/#game-fntd2', name: 'Five Nights TD 2', alternateName: ['FNTD2', 'FNTD 2', 'Five Nights Tower Defense 2', 'FNaF TD 2'], description: 'A FNaF tower defense game on Roblox.', gamePlatform: 'Roblox', applicationCategory: 'Game', genre: ['Tower defense', 'Strategy'], url: 'https://www.roblox.com/games/70400654680508' },
   fntd1: { '@type': 'VideoGame', '@id': SITE_URL + '/#game-fntd1', name: 'Five Nights TD', alternateName: ['FNTD', 'FNTD1', 'Five Nights Tower Defense', 'FNaF TD'], description: 'The original FNaF tower defense game on Roblox.', gamePlatform: 'Roblox', applicationCategory: 'Game', genre: ['Tower defense', 'Strategy'], url: 'https://www.roblox.com/games/15846919378' },
+  'fntd-legacy': { '@type': 'VideoGame', '@id': SITE_URL + '/#game-fntdl', name: 'Five Nights TD Legacy', alternateName: ['FNTDL', 'FNTD Legacy', 'Five Nights Tower Defense Legacy'], description: 'A FNaF tower defense game on Roblox.', gamePlatform: 'Roblox', applicationCategory: 'Game', genre: ['Tower defense', 'Strategy'] },
   bbn: { '@type': 'VideoGame', '@id': SITE_URL + '/#game-bbn', name: 'Bite By Night', alternateName: ['BBN'], description: 'A FNaF-inspired multiplayer horror game on Roblox with killers and survivors.', gamePlatform: 'Roblox', applicationCategory: 'Game', genre: ['Horror', 'Survival'] },
   fwm: { '@type': 'VideoGame', '@id': SITE_URL + '/#game-fwm', name: 'FNaF World Multiplayer', alternateName: ['FWM', 'FNAF World Multiplayer'], description: 'A multiplayer FNaF World RPG on Roblox.', gamePlatform: 'Roblox', applicationCategory: 'Game', genre: ['RPG', 'Adventure'], url: 'https://www.roblox.com/games/116192088324578/FNaF-World-Multiplayer' },
   forsaken: { '@type': 'VideoGame', '@id': SITE_URL + '/#game-forsaken', name: 'Forsaken', alternateName: ['FORSAKEN', 'Forsaken Roblox'], description: 'An asymmetrical horror game on Roblox where Survivors try to outlast a Killer.', gamePlatform: 'Roblox', applicationCategory: 'Game', genre: ['Horror', 'Survival'], url: 'https://www.roblox.com/games/18687417158/Forsaken' }
@@ -4481,6 +4491,85 @@ function seoValuesHtml(data, values) {
   return seoBlock('FNTD2 trading values list', body);
 }
 
+function seoLegacyPath(name) { return '/fntd-legacy/legacy-engine/' + encodeURIComponent(String(name).replace(/\s+/g, '-')); }
+function seoLegacyMeta(u) {
+  const get = !!u.obtainment, stats = Array.isArray(u.levels) && u.levels.length;
+  const titles = !stats && !get ? [' | FNTDL Wiki: Five Nights TD Legacy', ' | FNTDL Wiki'] : get
+    ? [': How to Get, Stats & Value | FNTDL Wiki', ': How to Get & Stats | FNTDL Wiki', ' | FNTDL Wiki: How to Get', ' | FNTDL Wiki']
+    : [' | FNTDL Wiki: Stats, DPS & Value', ' | FNTDL Wiki: Stats', ' | FNTDL Wiki'];
+  let title = u.name + titles[0];
+  for (let i = 1; title.length > 60 && i < titles.length; i++) title = u.name + titles[i];
+  const rar = seoCap(u.rarity), lead = u.name + ' is ' + (/^[aeiou]/i.test(rar) ? 'an' : 'a') + ' ' + rar + ' unit in Five Nights TD Legacy (Roblox). ' + (get ? 'How to get it' + (stats ? ', stats' : '') : stats ? 'Stats' : 'Its rarity');
+  const tails = !stats ? [', attack type and tags on the FNTDL wiki, with its trade value once known.'] : [', DPS, upgrade costs, passives, enchants and trade value.', ', DPS, upgrade costs, passives and trade value.', ', DPS and trade value.'];
+  let desc = lead + tails[0];
+  for (let i = 1; desc.length > 160 && i < tails.length; i++) desc = lead + tails[i];
+  return {
+    title, desc: desc.slice(0, 160), image: u.imgNormal || '',
+    crumbs: [[SITE_NAME, '/'], ['Five Nights TD Legacy', '/fntd-legacy/fntdl-directory'], ['Legacy Engine', '/fntd-legacy/legacy-engine'], [u.name, seoLegacyPath(u.name)]]
+  };
+}
+function seoLegacyVal(v) { return v && v.value ? v : null; }
+function seoLegacyUnitHtml(u, values, cfg) {
+  const out = [], v = (values || {})[u.name] || {}, lv = Array.isArray(u.levels) ? u.levels : [], ps = Array.isArray(u.passives) ? u.passives : [];
+  const facts = [['Rarity', seoCap(u.rarity)], ['Tags', (u.typeTags || []).join(', ')], ['Attack type', u.attackType], ['Placements', u.placements], ['How to get', u.obtainment ? parvusText(u.obtainment, 240) : '']].filter(f => f[1] !== undefined && f[1] !== null && f[1] !== '');
+  out.push('<h2>' + seoEsc(u.name) + ' in Five Nights TD Legacy</h2><ul>' + facts.map(f => '<li><strong>' + f[0] + ':</strong> ' + seoEsc(f[1]) + '</li>').join('') + '</ul>');
+  if (lv.length) {
+    out.push('<h3>Stats by level</h3><div class="ug-seo-wrap"><table><thead><tr><th>Level</th><th>Damage</th><th>Cooldown</th><th>Range</th><th>Cost</th></tr></thead><tbody>' +
+      lv.map(l => '<tr><td>' + seoEsc(l.level) + '</td><td>' + seoNum(l.damage) + '</td><td>' + seoNum(l.cd) + 's</td><td>' + seoNum(l.range) + '</td><td>' + seoNum(l.cost) + '</td></tr>').join('') +
+      '</tbody></table></div><p>Placing ' + seoEsc(u.name) + ' and buying every upgrade costs ' + seoNum(lv.reduce((t, l) => t + (Number(l.cost) || 0), 0)) + ' in total.</p>');
+  }
+  if (ps.length) out.push('<h3>Passives</h3><ul>' + ps.map(x => '<li><strong>' + seoEsc(parvusText(x.title, 80)) + ':</strong> ' + seoEsc(parvusText(x.text, 400)) + '</li>').join('') + '</ul>');
+  const lists = (cfg && cfg.lists) || {}, on = Object.keys(lists).filter(k => (lists[k] || []).indexOf(u.name) !== -1);
+  if (on.length) out.push('<h3>Tier list</h3><ul>' + on.map(k => '<li>' + seoEsc(seoCap(k)) + ' list: #' + (lists[k].indexOf(u.name) + 1) + '</li>').join('') + '</ul><p>See the full <a href="/fntd-legacy/tierlist">FNTDL tier list</a>.</p>');
+  const line = (label, x) => seoLegacyVal(x) ? '<li>' + label + ': ' + seoEsc(x.value) + (x.demand ? ', demand ' + seoEsc(x.demand) : '') + (x.state ? ' (' + seoEsc(x.state) + ')' : '') + '</li>' : '';
+  const vals = line('Normal', v.normal) + line('Shiny', v.shiny);
+  if (vals) out.push('<h3>Trade value</h3><ul>' + vals + '</ul><p>Check a trade with the <a href="/fntd-legacy/trade-calculator">Legacy trade calculator</a>.</p>');
+  return seoBlock(u.name + ': stats, passives and value', out.join(''));
+}
+function seoLegacyUnitsHtml(units) {
+  const groups = {};
+  units.forEach(u => { const r = String(u.rarity || '').toLowerCase(); (groups[r] = groups[r] || []).push(u); });
+  const order = SEO_RARITY.filter(r => groups[r]).concat(Object.keys(groups).filter(r => SEO_RARITY.indexOf(r) === -1));
+  return seoBlock('All FNTDL units', '<h2>Every Five Nights TD Legacy unit</h2><p>' + units.length + ' units in Five Nights TD Legacy, the Roblox FNaF tower defense game, grouped by rarity. Each one has its own page with stats, passives and trade value.</p>' +
+    order.map(r => '<h3>' + seoEsc(seoCap(r) || 'Other') + '</h3><p>' + groups[r].slice().sort((a, b) => a.name.localeCompare(b.name)).map(u => '<a href="' + seoLegacyPath(u.name) + '">' + seoEsc(u.name) + '</a>').join(', ') + '</p>').join(''));
+}
+function seoLegacyValuesHtml(units, values) {
+  const rows = units.map(u => ({ u, n: seoLegacyVal((values[u.name] || {}).normal), s: seoLegacyVal((values[u.name] || {}).shiny) })).filter(r => r.n || r.s);
+  if (!rows.length) return '';
+  return seoBlock('FNTDL trading values list', '<h2>FNTDL trading values</h2><p>Normal and shiny values with demand for ' + rows.length + ' Five Nights TD Legacy units.</p><div class="ug-seo-wrap"><table><thead><tr><th>Unit</th><th>Rarity</th><th>Value</th><th>Shiny value</th><th>Demand</th></tr></thead><tbody>' +
+    rows.map(r => '<tr><td><a href="' + seoLegacyPath(r.u.name) + '">' + seoEsc(r.u.name) + '</a></td><td>' + seoEsc(seoCap(r.u.rarity)) + '</td><td>' + seoEsc(r.n ? r.n.value : '-') + '</td><td>' + seoEsc(r.s ? r.s.value : '-') + '</td><td>' + seoEsc((r.n && r.n.demand) || (r.s && r.s.demand) || '-') + '</td></tr>').join('') + '</tbody></table></div>');
+}
+function seoLegacyTierHtml(units, cfg) {
+  const lists = (cfg && cfg.lists) || {}, known = {};
+  units.forEach(u => { known[u.name] = 1; });
+  const body = Object.keys(lists).map(k => {
+    const rows = (lists[k] || []).slice(0, 10).filter(n => known[n]);
+    return rows.length ? '<h3>' + seoEsc(seoCap(k)) + ' top 10</h3><ol>' + rows.map(n => '<li><a href="' + seoLegacyPath(n) + '">' + seoEsc(n) + '</a></li>').join('') + '</ol>' : '';
+  }).join('');
+  return body ? seoBlock('FNTDL tier list as text', '<h2>FNTDL tier list (text version)</h2><p>The best units in Five Nights TD Legacy on Roblox, ranked 1st to 10th.</p>' + body) : '';
+}
+async function seoLegacyTiers() {
+  const r = await fetch(SITEMAP_RAW + 'legacy-tierlist.js', { cf: { cacheEverything: true, cacheTtl: 300 } });
+  return r.ok ? seoLit(await r.text(), 'cfg') : null;
+}
+async function seoLegacySsr(p, load) {
+  const engine = p === '/fntd-legacy/legacy-engine', trade = p === '/fntd-legacy/trade-calculator', tier = p === '/fntd-legacy/tierlist' || p.indexOf('/fntd-legacy/tierlist/') === 0, unit = p.indexOf('/fntd-legacy/legacy-engine/') === 0;
+  if (!engine && !trade && !tier && !unit) return null;
+  const [units, values, cfg] = await Promise.all([seoTimed(load('units'), 2500), trade || unit ? seoTimed(load('values'), 2500) : null, tier || unit ? seoTimed(seoLegacyTiers(), 2500) : null]);
+  if (!Array.isArray(units)) return null;
+  let u = null, html = '';
+  if (unit) {
+    let slug = p.slice(27);
+    try { slug = decodeURIComponent(slug); } catch (e) {}
+    const key = seoKey(slug);
+    u = key ? units.find(x => seoKey(x.name) === key) : null;
+    if (!u) return null;
+  }
+  try { html = unit ? seoLegacyUnitHtml(u, values, cfg) : engine ? seoLegacyUnitsHtml(units) : trade ? seoLegacyValuesHtml(units, values || {}) : seoLegacyTierHtml(units, cfg); } catch (e) { html = ''; }
+  if (unit) return { meta: seoLegacyMeta(u), canon: seoLegacyPath(u.name), html };
+  return html ? { html } : null;
+}
+
 const seoFwm = {};
 async function seoLoadFwm(file) {
   const c = seoFwm[file];
@@ -4919,8 +5008,9 @@ function seoFwmHtml(d) {
   return seoBlock('FNaF World Multiplayer roster as text', out.join(''));
 }
 
-async function seoSsr(realPath, pageSrc, fkLoad) {
+async function seoSsr(realPath, pageSrc, fkLoad, legacyLoad) {
   const p = seoPath(realPath);
+  if (legacyLoad && p.indexOf('/fntd-legacy/') === 0) return seoLegacySsr(p, legacyLoad);
   if (fkLoad && p.indexOf('/forsaken/roster/') === 0) return seoFkChar(p, fkLoad);
   if (fkLoad && (p === '/forsaken/roster' || p === '/forsaken/tierlist' || p === '/forsaken/meta-comps')) {
     const d = await seoTimed(fkLoad(), 2500);
@@ -4982,6 +5072,7 @@ function seoLlms() {
   const groups = [
     ['Five Nights TD 2', p => p.indexOf('/fntd2/') === 0 || p === '/patch-notes'],
     ['Five Nights TD', p => p === '/fntd1' || p.indexOf('/fntd1/') === 0 || p === '/patch-notes/fntd1-1'],
+    ['Five Nights TD Legacy', p => p.indexOf('/fntd-legacy/') === 0],
     ['Bite By Night', p => p.indexOf('/bbn/') === 0 || p === '/patch-notes/bbn-patch-notes'],
     ['FNaF World Multiplayer', p => p.indexOf('/fwm/') === 0 || p === '/patch-notes/fwm-patch-notes'],
     ['Forsaken', p => p.indexOf('/forsaken/') === 0 || p === '/patch-notes/forsaken-patch-notes'],
@@ -5018,6 +5109,8 @@ const SITEMAP_DATA = {
   '/fntd2/event-story-endless': ['metas.json'],
   '/fntd2/unit-engine': ['json', 'Unit-Engine'],
   '/fntd2/trade-calculator': ['trade-calculator', 'json'],
+  '/fntd-legacy/legacy-engine': ['Legacy-Engine', 'legacy-last-updated'],
+  '/fntd-legacy/tierlist': ['legacy-tierlist.js'],
   '/patch-notes': ['patchnotesfntd2.html'],
   '/fwm/roster': ['fnafworld.json'],
   '/fwm/tech-specs': ['fnafworldspecs.json'],
@@ -5118,6 +5211,22 @@ async function seoSitemap(env, url) {
   });
 }
 
+async function seoLegacySitemap(env, url) {
+  return sitemapCached(url, 'sitemap-legacy.xml', async () => {
+    const list = await seoTimed(legacyFeed(env, url, 'units').then(r => r.json()), 4000);
+    const units = (Array.isArray(list) ? list : []).filter(u => u && u.name);
+    const now = Date.now();
+    const st = { map: (await sitemapState(env, 'sitemap:lml')) || {}, dirty: false };
+    const enc = new TextEncoder();
+    const sigs = await Promise.all(units.map(async u => wikiHex(new Uint8Array(await crypto.subtle.digest('SHA-1', enc.encode(JSON.stringify(u))))).slice(0, 16)));
+    const rows = units.map((u, i) => '  <url><loc>' + seoEsc(SITE_URL + seoLegacyPath(u.name)) + '</loc><lastmod>' + sitemapIso(sitemapStamp(st, u.name, sigs[i], now, now)) + '</lastmod></url>');
+    if (st.dirty && env.PUSH_SUBS && units.length) {
+      try { await env.PUSH_SUBS.put('sitemap:lml', JSON.stringify(st.map)); } catch (e) {}
+    }
+    const body = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + rows.join('\n') + '\n</urlset>\n';
+    return new Response(body, { status: units.length ? 200 : 503, headers: { 'content-type': 'application/xml; charset=utf-8', 'cache-control': 'public, max-age=3600' } });
+  });
+}
 async function seoUnitSitemap(env, url) {
   return sitemapCached(url, 'sitemap-units.xml', async () => {
     const data = await seoTimed(parvusLoad(), 4000);
@@ -9075,6 +9184,7 @@ export default {
     const pageMoved = PAGE_MOVED[url.pathname.replace(/^\/overhaul(?=\/)/, '').replace(/(\.html|\/)$/, '')];
     if (pageMoved) return Response.redirect(new URL((url.pathname.indexOf('/overhaul/') === 0 ? '/overhaul' : '') + pageMoved + url.search + url.hash, url).toString(), 301);
     if (url.pathname === '/sitemap-units.xml') return seoUnitSitemap(env, url);
+    if (url.pathname === '/sitemap-legacy.xml') return seoLegacySitemap(env, url);
     if (url.pathname === '/sitemap-fwm.xml') return seoFwmSitemap(env, url);
     if (url.pathname === '/sitemap-forsaken.xml') return seoFkSitemap(env, url);
     if (url.pathname === '/sitemap.xml') return seoSitemap(env, url);
@@ -9151,7 +9261,7 @@ export default {
     const staffP = okPage && seoPath(realPath) === '/staff' ? staffLoad(env) : null;
     if (staffP && ctx) ctx.waitUntil(staffP.catch(() => null));
     const [ssr, pageNotes, codesData, codesFeeds, gameCodes, pageUpds, pnData, staffData] = await Promise.all([
-      okPage ? seoSsr(realPath, () => pageRes ? pageRes.text() : Promise.resolve(''), () => seoLoadFk(env, url)) : null,
+      okPage ? seoSsr(realPath, () => pageRes ? pageRes.text() : Promise.resolve(''), () => seoLoadFk(env, url), feed => legacyFeed(env, url, feed).then(r => r.json())) : null,
       okPage && seoPath(realPath).indexOf('/fntd2/') === 0 ? seoTimed(seoLoadNotes(), 1500) : null,
       codesCfg ? seoTimed(seoLoadCodes(env, url, codesCfg.file), 2500) : null,
       codesCfg && codesCfg.icons ? seoTimed(seoLoadInfFeeds(), 2000) : null,
